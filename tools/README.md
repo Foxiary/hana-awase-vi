@@ -22,12 +22,12 @@ Trong các lệnh dưới, `dump\` là bản game đã dump, `mod\` là thư m�
 ```powershell
 mkdir mod\romfs, mod\exefs
 python vi_font.py Roboto-Regular.ttf mod\romfs\vn_font.ttf
-python vi_text.py dump\romfs\script_text.mrg sheet.csv mod\romfs\script_text.mrg
+python vi_text.py dump\romfs\script_text.mrg sheet.xlsx mod\romfs\script_text.mrg
 python vi_buttons.py dump\romfs mod\romfs preview
 python vi_exe.py dump\exefs\main mod\exefs\main mod\romfs\vn_font.ttf
 ```
 
-`sheet.csv` là bảng dịch tải về dạng CSV, đủ mọi dòng theo đúng thứ tự, có các cột `ID`, `English`, `Tiếng Việt`. Ô tiếng Việt để trống thì game hiện câu tiếng Anh.
+`sheet.xlsx` là cả bảng dịch tải về (trong Google Sheets: Tệp > Tải xuống > Microsoft Excel). Bảng chia tab theo route; script đọc mọi tab đang hiện có các cột `ID`, `English`, `Tiếng Việt`, bỏ qua tab ẩn, và ghép theo `ID` nên thứ tự tab không quan trọng. Mỗi dòng phải có đúng một lần. Hàng có `ID` không phải số (tab `Poems`, chữ lấy từ ảnh) được bỏ qua. Cũng nhận một hoặc nhiều file CSV. Ô tiếng Việt để trống thì game hiện câu tiếng Anh.
 
 `vi_exe.py` chỉ nhận đúng file `main` của bản v0 (kiểm bằng build ID).
 

@@ -1,7 +1,12 @@
 """Write the Vietnamese column of the sheet export into the Traditional Chinese slot of
 romfs/script_text.mrg.
 
-Usage:  python vi_text.py <original script_text.mrg> <sheet export .csv> <output script_text.mrg>
+Usage:  python vi_text.py <original script_text.mrg> <sheet export> [...] <output script_text.mrg>
+
+A sheet export is the whole workbook as .xlsx (every visible tab with the columns below is read,
+hidden tabs are skipped) or one or more .csv files. Rows are matched to lines by ID, so the order
+of tabs and files does not matter, but every line must be there exactly once. Rows whose ID is
+not a number are not game lines (the "Poems" tab, whose text is pictures) and are left out.
 
 The other three languages are copied byte for byte. In the game, pick the "Tiếng Việt" button
 (vi_buttons.py and vi_exe.py make the third language button that).
@@ -14,19 +19,70 @@ import unicodedata
 from scripttext import LANGS, parse, replace_language
 
 SLOT = 'cht'
+COLUMNS = ('ID', 'English', 'Tiếng Việt')
 
 
-def vi_lines(csv_path, en_lines):
-    with open(csv_path, encoding='utf-8-sig', newline='') as f:
-        rows = list(csv.reader(f))
-    head, rows = rows[0], rows[1:]
-    col_id, col_en, col_vi = head.index('ID'), head.index('English'), head.index('Tiếng Việt')
-    assert len(rows) == len(en_lines), (len(rows), len(en_lines))
+def cell(v):
+    """An .xlsx cell as the text a CSV export would hold."""
+    if v is None:
+        return ''
+    if isinstance(v, float) and v.is_integer():
+        v = int(v)
+    return str(v)
+
+
+def tables(path):
+    """-> (name, rows) for every table in an export; the first row is the header."""
+    if not path.lower().endswith('.xlsx'):
+        with open(path, encoding='utf-8-sig', newline='') as f:
+            yield path, list(csv.reader(f))
+        return
+    import openpyxl
+    wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
+    try:
+        for ws in wb.worksheets:
+            if ws.sheet_state == 'visible':
+                yield ws.title, [[cell(v) for v in r] for r in ws.iter_rows(values_only=True)]
+    finally:
+        wb.close()
+
+
+def read_rows(paths):
+    """-> {ID: (English, Tiếng Việt, table name)} from all the exports."""
+    out = {}
+    for path in paths:
+        for name, rows in tables(path):
+            head = rows[0] if rows else []
+            if not all(c in head for c in COLUMNS):
+                print('skipped %s: no %s columns' % (name, ', '.join(COLUMNS)))
+                continue
+            col_id, col_en, col_vi = (head.index(c) for c in COLUMNS)
+            other = 0
+            for r in rows[1:]:
+                if not any(r):
+                    continue
+                r = r + [''] * (len(head) - len(r))
+                if not r[col_id].isdigit():
+                    other += 1
+                    continue
+                i = int(r[col_id])
+                assert i not in out, ('line twice', i, out[i][2], name)
+                out[i] = r[col_en], r[col_vi], name
+            if other:
+                print('%s: left out %d rows without a line number' % (name, other))
+    return out
+
+
+def vi_lines(paths, en_lines):
+    rows = read_rows(paths)
+    missing = [i for i in range(len(en_lines)) if i not in rows]
+    assert not missing, ('lines missing from the export', len(missing), missing[:10])
+    assert len(rows) == len(en_lines), ('unknown IDs', sorted(set(rows) - set(range(len(en_lines))))[:10])
     out = []
-    for i, r in enumerate(rows):
-        assert int(r[col_id]) == i, ('row order', i, r[col_id])
-        assert r[col_en].replace('\r\n', '\n') == en_lines[i], ('English differs, wrong export?', i)
-        s = unicodedata.normalize('NFC', r[col_vi].replace('\r\n', '\n'))
+    for i in range(len(en_lines)):
+        en, vi, name = rows[i]
+        assert en.replace('\r\n', '\n') == en_lines[i], ('English differs, wrong export?', i, name)
+        s = unicodedata.normalize('NFC', vi.replace('\r\n', '\n'))
         # the English layout code has no <base|reading> ruby, it would show the brackets as text
         s = re.sub(r'<([^<>|]*)\|([^<>|]*)>', r'\1 (\2)', s)
         assert '\r' not in s
@@ -34,11 +90,11 @@ def vi_lines(csv_path, en_lines):
     return out
 
 
-def build(src, csv_path, dst):
+def build(src, sheets, dst):
     with open(src, 'rb') as f:
         original = f.read()
     before = parse(original)
-    lines = vi_lines(csv_path, before['en'])
+    lines = vi_lines(sheets, before['en'])
     data = replace_language(original, SLOT, lines)
     with open(dst, 'wb') as f:
         f.write(data)
@@ -50,4 +106,6 @@ def build(src, csv_path, dst):
 
 
 if __name__ == '__main__':
-    build(*sys.argv[1:4])
+    if len(sys.argv) < 4:
+        sys.exit(__doc__)
+    build(sys.argv[1], sys.argv[2:-1], sys.argv[-1])
