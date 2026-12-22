@@ -2,7 +2,7 @@
 
 Hana Awase New Moon -Karakurenai Utsutsu Volume- (Nintendo Switch, title ID `0100380019CD0000`, v0).
 
-Repo không chứa dữ liệu game. Bạn cần tự dump `romfs` và `exefs` từ bản game của mình.
+Bạn cần tự dump `romfs` và `exefs` từ bản game của mình. File của game và bản mod đã build không nằm trong repo.
 
 ## Bản mod làm gì
 
