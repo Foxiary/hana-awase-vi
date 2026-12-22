@@ -1,0 +1,157 @@
+﻿plate id,speaker shown in the sheet,lines,voice (VPLY bank),window face (STFC),main sprites on screen,how decided
+002,Mikoto,7636,,,iroha:831 uzz:777 kurenai:765,listed in NAMES
+007,Iroha,1530,IRO:1466,,iroha:934 momotose:152 mizuti:108,listed in NAMES
+126,Utsutsu,1146,UZZ:893,,uzz:631 utsutsu:151 iroha:86,listed in NAMES
+022,Karakurenai,1096,QRE:1040 MIZ:12,,kurenai:661 uturohi:73 momotose:71,listed in NAMES
+015,Himeutsugi,987,HIM:985,bossmaid:2,hime:674 mizuti:160 plants04:48,listed in NAMES
+011,Mizuchi,905,MIZ:899,tnks:1 buin:1,mizuti:687 hime:126 senryuu:65,listed in NAMES
+013,Momotose,751,MOM:746,hiyoko:2 tnks:1,momotose:496 iroha:111 kintoki:69,listed in NAMES
+001,???,632,UZZ:105 MOM:53,iinchou:22 bon:8,momotose:90 iroha:75 kurenai:56,listed in NAMES
+130,Onosada,555,ONO:555,,onosada:348 hime:110 iroha:74,listed in NAMES
+102,Ime,393,UZZ:390,,ime:275 iroha:40 kurenai:26,listed in NAMES
+164,Izuru,390,IZL:387,,senryuu:319 mizuti:54 momotose:39,listed in NAMES
+014,Kintokihana,311,KIN:309 AWA:2,,kintoki:222 awahana:133 tori:42,listed in NAMES
+012,Awahana,247,AWA:246,,awahana:186 kintoki:94 iroha:50,listed in NAMES
+016,Kagami,227,KAG:227,,hanagami:151 matsurika:62 momotose:39,listed in NAMES
+129,Matsurika,213,MAZ:209,,matsurika:139 hanagami:93 momotose:29,listed in NAMES
+004,Ai,203,AI:202,,ai:139 hime:36 mobilephone:23,listed in NAMES
+057,Arabuki,153,ARA:153,,tuyu:142 tama:46 obaba:20,listed in NAMES
+113,Unknown #113,144,,,kurenai:33 utsutsu:33 iroha:23,unknown
+006,Shou,135,SHO:135,,ai:63 hime:22 show:13,listed in NAMES
+064,Onosada,121,ONO:121,,onosada:97 hime:13 himephone:6,listed in NAMES
+038,Hiyoko,87,,hiyoko:86,awahana:15 eraser:10 hime:8,listed in NAMES
+185,Discipline Committee Chairman,79,,iinchou:78,hime:9 mizuti:8 iroha:3,listed in NAMES
+162,Unknown #162,74,,,momotose:31 ime:9 kurenai:6,unknown
+103,Minamoto,73,MIN:72,,sodo:37 iroha:32 momotose:17,listed in NAMES
+182,Unknown #182,72,,,mizuti:57 sodo:22 kurenai:19,unknown
+144,Iroha,70,IRO:33,,iroha:38 hime:9 kurenai:5,voice
+181,Unknown #181,67,,,kurenai:48 hime:18 tama:8,unknown
+150,Iroha,62,IRO:62,,nineteen:22 uturohi:19 uzz:14,voice
+192,Obaba,59,,,obaba:48 tuyu:18 tama:10,listed in NAMES
+237,Sanuki,57,,,sanuki:54 iroha:37 iwanaga:1,listed in NAMES
+165,Agemura,46,,,kyoutou:44 ai:12 zombieman:7,listed in NAMES
+077,Unknown #077,46,,,hime:40 kurenai:13 iroha:12,unknown
+021,Unknown #021,45,,,iroha:18 mizuti:6 uzz:3,unknown
+010,Onosada,44,ONO:44,,onosada:36 uzz:4 kyoutou:4,listed in NAMES
+039,Tamamushi,42,TMM:42,,tama:31 tuyu:14 kurenai:11,listed in NAMES
+189,Unknown #189,41,,,uturohi:11 kurenai:9 face:8,unknown
+198,Unknown #198,36,,marmaid:2,hime:21 matsurika:4 ai:2,unknown
+100,Unknown #100,36,,,momotose:13 iroha:3,unknown
+050,Head Maid,34,,bossmaid:34,hime:11 ai:1,listed in NAMES
+008,Yoshino,32,,yoshino:25,hime:2 mizuti:2 iroha:1,listed in NAMES
+223,Unknown #223,28,,,uzz:10 iroha:6 momotose:3,unknown
+188,Unknown #188,26,,,ime:11 uturohi:4 taioz:2,unknown
+191,Unknown #191,26,,,uturohi:11 uzz:10 kurenai:8,unknown
+234,Unknown #234,26,,,iroha:16 zombieman:6 eraser:6,unknown
+180,Unknown #180,24,,,zombieman:3 ime:2 zombiewoman:1,unknown
+222,Unknown #222,24,,,uzz:8 tuyu:7 onosada:3,unknown
+166,Bonbon,23,,bon:23,ime:4 kurenai:2 hime:2,listed in NAMES
+218,Minamoto,23,MIN:23,,mizuti:23 sodo:23,listed in NAMES
+146,Minamoto,22,MIN:17,,sodo:22 iroha:17,listed in NAMES
+199,Unknown #199,21,,,hime:9 hanagami:6 matsurika:6,unknown
+069,Unknown #069,20,,,uturohi:16 butterfly:5 zombieman:2,unknown
+249,Unknown #249,20,,,momotose:13 iroha:3,unknown
+019,Tane,19,,tanekasu:16,mizuti:6 iroha:6 eraser:5,listed in NAMES
+020,Kasu,19,,tanekasu:16,iroha:7 eraser:6 mizuti:5,listed in NAMES
+099,Unknown #099,19,,,iroha:1 eraser:1,unknown
+042,Unknown #042,18,,,uzz:8 tuyu:4 hime:2,unknown
+172,Unknown #172,17,,,tori:11 kintoki:7 awahana:2,unknown
+252,Izuru,17,IZL:17,,senryuu:13 mizuti:11 sodo:5,listed in NAMES
+269,Unknown #269 (KQ ranker),17,,kqranker:17,hanagami:13 kurenai:11 eraser:2,unknown
+206,Himeutsugi,16,HIM:16,,hime:1,voice
+246,Unknown #246,16,,,momotose:16,unknown
+018,Tane & Kasu,15,,tnks:15,hime:6 momotose:5 mizuti:4,listed in NAMES
+202,Unknown #202,15,,,hime:8,unknown
+054,Suzumushi,13,SZM:13,,tama:6 suzu:5 tuyu:5,listed in NAMES
+247,Unknown #247,13,,,zombieman:11 zombiewoman:10,unknown
+179,Unknown #179,11,,,ime:7,unknown
+250,Minamoto,11,MIN:11,,senryuu:11 sodo:10 eraser:1,listed in NAMES
+214,Unknown #214,10,,,kurenai:2 uturohi:1,unknown
+183,Unknown #183,9,,,,unknown
+208,Unknown #208,9,,,,unknown
+029,Unknown #029,9,,,uzz:9 momotose:4,unknown
+224,Unknown #224,9,,,iroha:4 mizuti:4 uzz:1,unknown
+241,Unknown #241,9,,,kurenai:8 iroha:3 bg00:3,unknown
+244,Unknown #244,9,,,iroha:9,unknown
+270,Unknown #270 (KQ ranker),9,,kqranker:9,hanagami:5 kurenai:4 eraser:1,unknown
+176,Unknown #176,8,,,mizuti:3 hime:2,unknown
+200,Unknown #200,8,,mizfan:6,mizuti:6,unknown
+245,Unknown #245,8,,,zombieman:5 zombiewoman:5 iroha:3,unknown
+213,Unknown #213,7,,,kurenai:1 uturohi:1,unknown
+062,Unknown #062,6,,,kurenai:2 eraser:2 uzz:2,unknown
+212,Unknown #212,6,,,kurenai:1,unknown
+235,Unknown #235,6,,,iroha:6 eraser:3 zombieman:2,unknown
+242,Unknown #242,6,,,iroha:3 bg00:3 kurenai:3,unknown
+248,Unknown #248,6,,,hime:5 momotose:1,unknown
+163,Unknown #163,5,,,,unknown
+171,Unknown #171,5,,,kurenai:4 momotose:3 tama:2,unknown
+177,Unknown #177,5,,,mobilephone:5,unknown
+178,Discipline Committee Chairman,5,,iinchou:5,,listed in NAMES
+151,Unknown #151,5,,,,unknown
+187,Unknown #187,5,,,zombieman:5 kurenai:2 zombiewoman:1,unknown
+233,Unknown #233,5,,,uzz:1,unknown
+167,Unknown #167,4,,,ime:1,unknown
+168,Unknown #168,4,,,ime:1,unknown
+170,Unknown #170,4,,,ime:1 kurenai:1 iroha:1,unknown
+112,Unknown #112,4,,,hime:1 kurenai:1,unknown
+194,Unknown #194,4,,,kurenai:3,unknown
+209,Unknown #209 (Team Crane member),4,,koukoku:4,,unknown
+236,Unknown #236,4,,,iroha:4 sanuki:4,unknown
+243,Momotose,4,MOM:4,,iroha:4,voice
+266,Unknown #266 (KQ ranker),4,,kqranker:4,mizuti:4,unknown
+186,Unknown #186,3,,,butterfly:1,unknown
+026,Iroha,3,IRO:3,,uturohi:3,voice
+207,Unknown #207,3,,,,unknown
+210,Unknown #210,3,,,senryuu:3 onosada:2,unknown
+215,Unknown #215,3,,,uturohi:3,unknown
+216,Minamoto,3,MIN:3,,mizuti:1 sodo:1,listed in NAMES
+229,Unknown #229,3,,,face:3 uturohi:3,unknown
+253,Unknown #253 (Team Crane member),3,,koukoku:3,hime:3 mizuti:3,unknown
+254,Unknown #254 (club member),3,,buin:3,mizuti:3,unknown
+259,Unknown #259 (Three Sisters),3,,3sisters:3,,unknown
+260,Unknown #260 (Three Sisters),3,,3sisters:3,,unknown
+261,Unknown #261 (Three Sisters),3,,3sisters:3,,unknown
+265,Unknown #265 (KQ ranker),3,,kqranker:3,mizuti:3,unknown
+169,Unknown #169,2,,,,unknown
+184,Unknown #184,2,,,mizuti:2,unknown
+190,Iroha,2,IRO:1,,,unknown
+193,Tamamushi,2,TMM:2,,tama:2 suzu:1 tuyu:1,listed in NAMES
+195,Unknown #195,2,,,,unknown
+197,Unknown #197,2,,,ime:2,unknown
+204,Unknown #204,2,,,hime:2,unknown
+205,Unknown #205,2,,,hime:2,unknown
+225,Unknown #225,2,,,iroha:2 mizuti:1 uzz:1,unknown
+231,Unknown #231,2,,,butterfly:1 uzz:1,unknown
+238,Unknown #238,2,,,,unknown
+251,Minamoto,2,MIN:1,,eraser:2 senryuu:2,listed in NAMES
+255,Unknown #255 (Team Iroha member),2,,irohateam:2,hime:2,unknown
+264,Unknown #264 (KQ ranker),2,,kqranker:2,mizuti:2,unknown
+267,Unknown #267 (KQ ranker),2,,kqranker:2,mizuti:2,unknown
+268,Unknown #268 (KQ ranker),2,,kqranker:2,mizuti:2,unknown
+271,Unknown #271,2,,,hanagami:2,unknown
+055,Unknown #055,1,,,ime:1,unknown
+173,Unknown #173,1,,,kurenai:1 momotose:1,unknown
+174,Unknown #174,1,,,kurenai:1 momotose:1,unknown
+175,Unknown #175,1,,,ime:1,unknown
+196,Utsutsu,1,UZZ:1,hiyoko:1,,unknown
+201,Unknown #201,1,,,,unknown
+203,Unknown #203,1,,,hime:1 mobilephone:1,unknown
+211,Unknown #211,1,,,,unknown
+217,Minamoto,1,MIN:1,,mizuti:1 sodo:1,listed in NAMES
+219,Unknown #219,1,,,iroha:1 mizuti:1,unknown
+220,Unknown #220,1,,,iroha:1 mizuti:1,unknown
+221,Unknown #221,1,,,,unknown
+226,Unknown #226,1,,,iroha:1 mizuti:1,unknown
+227,Unknown #227,1,,,iroha:1 mizuti:1,unknown
+228,Unknown #228,1,,,iroha:1 mizuti:1,unknown
+230,Unknown #230,1,,,face:1 uturohi:1,unknown
+232,Unknown #232,1,,,nineteen:1,unknown
+239,Kintokihana,1,KIN:1,,,unknown
+240,Unknown #240,1,,,mobilephone:1,unknown
+256,Unknown #256 (Team Iroha member),1,,irohateam:1,hime:1,unknown
+257,Unknown #257,1,,,hime:1,unknown
+258,Unknown #258,1,,,hime:1,unknown
+262,Unknown #262 (KQ ranker),1,,kqranker:1,hime:1 mizuti:1,unknown
+263,Unknown #263 (KQ ranker),1,,kqranker:1,hime:1 mizuti:1,unknown
+272,Unknown #272,1,,,iroha:1 mizuti:1,unknown
+273,Unknown #273,1,,,iroha:1 mizuti:1,unknown

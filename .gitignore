@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+
+# Dữ liệu game và bản build: không đưa lên repo
+*.nsp
+*.xci
+*.mrg
+*.hed
+*.nam
+/dump/
+/mod/
+/preview/

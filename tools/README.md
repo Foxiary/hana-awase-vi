@@ -1,0 +1,54 @@
+# Công cụ và bản mod tiếng Việt cho Vol. 3
+
+Hana Awase New Moon -Karakurenai Utsutsu Volume- (Nintendo Switch, title ID `0100380019CD0000`, v0).
+
+Repo không chứa dữ liệu game. Bạn cần tự dump `romfs` và `exefs` từ bản game của mình.
+
+## Bản mod làm gì
+
+- Tiếng Việt nằm ở ô của tiếng Trung phồn thể, nút đổi tên thành "Tiếng Việt". Nhật, Anh và Trung giản thể giữ nguyên.
+- Lần đầu mở game, con trỏ ở màn "Language Select" đứng sẵn ở "Tiếng Việt". Đã có file save thì vào CONFIG > TEXT > Language.
+- Khi chọn Tiếng Việt, menu và tên nhân vật mặc định hiển thị theo bản tiếng Anh.
+- File chạy được vá để nạp thêm `vn_font.ttf` (font hệ thống của Switch thiếu chữ Việt), ngắt dòng theo từ và chừa mép phải.
+
+Trạng thái: bản thử. Đã kiểm trên Ryujinx màn chọn ngôn ngữ; lời thoại và màn Config chưa được kiểm hết; chưa thử trên máy Switch thật.
+
+## Build
+
+Cần Python 3 và `pip install -r requirements.txt`. `vi_font.py` cần `Roboto-Regular.ttf` (Apache License 2.0); `vi_buttons.py` dùng font Times New Roman của Windows.
+
+Trong các lệnh dưới, `dump\` là bản game đã dump, `mod\` là thư mục kết quả. Chạy trong thư mục `tools`.
+
+```powershell
+mkdir mod\romfs, mod\exefs
+python vi_font.py Roboto-Regular.ttf mod\romfs\vn_font.ttf
+python vi_text.py dump\romfs\script_text.mrg sheet.csv mod\romfs\script_text.mrg
+python vi_buttons.py dump\romfs mod\romfs preview
+python vi_exe.py dump\exefs\main mod\exefs\main mod\romfs\vn_font.ttf
+```
+
+`sheet.csv` là bảng dịch tải về dạng CSV, đủ mọi dòng theo đúng thứ tự, có các cột `ID`, `English`, `Tiếng Việt`. Ô tiếng Việt để trống thì game hiện câu tiếng Anh.
+
+`vi_exe.py` chỉ nhận đúng file `main` của bản v0 (kiểm bằng build ID).
+
+## Cài
+
+| Máy | Chép `exefs` và `romfs` vào |
+|---|---|
+| Ryujinx | `%APPDATA%\Ryujinx\mods\contents\0100380019cd0000\Vietnamese\` |
+| Switch (Atmosphère) | `atmosphere\contents\0100380019CD0000\` |
+
+Gỡ mod thì xoá thư mục vừa chép. Nếu save đang chọn Tiếng Việt, game gốc sẽ chạy bằng tiếng Anh.
+
+## Các file
+
+| File | Việc |
+|---|---|
+| `hanaawase_text.py` | Xuất chữ trong game ra `.xlsx` (Nhật, Trung, Anh, người nói). `python hanaawase_text.py dump\romfs out` |
+| `hanaawase_speakers.py` | Tìm người nói của từng dòng từ kịch bản; bảng tên nằm trong file |
+| `hanaawase_speaker_map.csv` | Mã khung tên → nhân vật, kèm căn cứ |
+| `vi_text.py`, `vi_buttons.py`, `vi_exe.py`, `vi_font.py` | Bốn bước build ở trên |
+| `a64.py` | Trình hợp dịch AArch64 nhỏ cho `vi_exe.py` |
+| `mrg.py`, `mzx0.py`, `scripttext.py`, `allscr.py`, `picture.py` | Phần chung của engine HuneX |
+
+Năm file cuối cũng nằm ở [Otome Translator](https://github.com/Foxiary/Otome-Translator), thư mục `engines/hunex`. Sửa ở một nơi thì chép sang nơi kia.

@@ -1,0 +1,5 @@
+fonttools
+lz4
+numpy
+openpyxl
+Pillow

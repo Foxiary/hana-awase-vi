@@ -5,6 +5,7 @@ Kho lưu trữ quy chuẩn dịch thuật, skill dự án và tiến độ Việ
 ## Cấu trúc thư mục
 
 * `.agents/skills/hana-awase-vi-translate/SKILL.md` — Skill dự án quy định bảng thuật ngữ chốt cứng, giọng văn theo từng loại cảnh, voice guide từng nhân vật, bảng xưng hô không dùng "hoặc" và quy tắc dấu câu (bao gồm xử lý dấu `——` theo bản tiếng Anh và giữ nhịp thơ cho các câu đề từ/waka). Khi mở repo này làm thư mục làm việc trong Velox, skill sẽ tự động nạp và có thể chỉnh sửa trực tiếp ngay trong repo.
+* `tools/` — Công cụ tách chữ, ghi bản dịch vào game và build bản mod tiếng Việt cho Vol. 3. Xem [tools/README.md](tools/README.md).
 * `docs/hana-awase-translation-note.md` — Tài liệu ghi chú tổng hợp về thế giới quan 4 phần (*Mizuchi-hen*, *Himeutsugi-hen*, *Karakurenai/Utsutsu-hen*, *Iroha-hen*), bảng thuật ngữ và quy chuẩn xưng hô.
 * `scripts/Hana Awase Vol 3 - Karakurenai Utsutsu (JP_EN).xlsx` — Bảng kịch bản Vol. 3 (*Karakurenai/Utsutsu-hen*), **24.278 dòng** (nguồn dịch chính: tiếng Nhật, đối chiếu Trung/Anh).
 
