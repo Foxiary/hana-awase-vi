@@ -14,6 +14,10 @@ Kho lưu trữ quy chuẩn dịch thuật, skill dự án và tiến độ Việ
 |---|---|---|
 | ID `0` – `26` | Menu tuyến truyện & dòng hệ thống | Hoàn thành (27/27 dòng) |
 | ID `27` – `188` | Truyện ngắn Himeutsugi — *“Vượt đại dương, đôi ta nối nhịp sao hè”* | Hoàn thành (162/162 dòng) |
-| ID `189` – `24277` | 4 truyện ngắn còn lại & kịch bản chính | Chưa dịch |
+| ID `189` – `332` | Truyện ngắn Iroha — *“Đôi ta cùng khoác sắc hoa không hương”* | Hoàn thành (144/144 dòng) |
+| ID `333` – `491` | Truyện ngắn Karakurenai — *“Vút bay giữa sắc lá thu nhuộm tình vĩnh cửu”* | Hoàn thành (159/159 dòng) |
+| ID `492` – `663` | Truyện ngắn Mizuchi — *『華風の憩い、抱く恋風』* | Chưa dịch |
+| ID `664` – `821` | Truyện ngắn Utsutsu — *『夢路の先、無月に息づく』* | Chưa dịch |
+| ID `822` – `24277` | Kịch bản chính (có cột Speaker) | Chưa dịch |
 
-**Tổng tiến độ Vol. 3:** `189 / 24.278` dòng.
+**Tổng tiến độ Vol. 3:** `492 / 24.278` dòng.
