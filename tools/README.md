@@ -40,6 +40,21 @@ python vi_exe.py dump\exefs\main mod\exefs\main mod\romfs\vn_font.ttf
 
 Gỡ mod thì xoá thư mục vừa chép. Nếu save đang chọn Tiếng Việt, game gốc sẽ chạy bằng tiếng Anh.
 
+## Bỏ qua trận đánh bài, tối đa chỉ số
+
+`battle_mod.py` vá `romfs\allscr.mrg`. Đây là bản mod riêng, không đụng file nào của bản tiếng Việt nên cài chung được.
+
+```powershell
+python battle_mod.py dump\romfs\allscr.mrg mod\romfs\allscr.mrg --skip-battle
+python battle_mod.py dump\romfs\allscr.mrg mod\romfs\allscr.mrg --max-stats
+```
+
+- `--skip-battle`: trận trong cốt truyện tự tính là thắng. Trận mà thua cũng ra một kết cục riêng thì vẫn phải đánh; thêm `--skip-all` để bỏ luôn trận đó (luôn thắng).
+- `--max-stats`: vẫn đánh bài, nhưng sáu chỉ số lên mức tối đa ngay trước mỗi trận. Chỉ số được lưu vào save, gỡ mod không trả lại như cũ.
+- Dùng cả hai cờ cùng lúc được. Phòng xếp hạng (ranking) không bị bỏ qua.
+
+Trạng thái: đã build và đối chiếu file trên Vol. 2 (Himeutsugi, title ID `01008D8019CCE000`), chưa chạy thử trong game. Vol. 3 chưa thử; nếu kịch bản khác dạng, công cụ báo lỗi và không ghi file.
+
 ## Các file
 
 | File | Việc |
@@ -48,6 +63,7 @@ Gỡ mod thì xoá thư mục vừa chép. Nếu save đang chọn Tiếng Việ
 | `hanaawase_speakers.py` | Tìm người nói của từng dòng từ kịch bản; bảng tên nằm trong file |
 | `hanaawase_speaker_map.csv` | Mã khung tên → nhân vật, kèm căn cứ |
 | `vi_text.py`, `vi_buttons.py`, `vi_exe.py`, `vi_font.py` | Bốn bước build ở trên |
+| `battle_mod.py` | Bỏ qua trận đánh bài hoặc tối đa chỉ số (mục trên) |
 | `a64.py` | Trình hợp dịch AArch64 nhỏ cho `vi_exe.py` |
 | `mrg.py`, `mzx0.py`, `scripttext.py`, `allscr.py`, `picture.py` | Phần chung của engine HuneX |
 
