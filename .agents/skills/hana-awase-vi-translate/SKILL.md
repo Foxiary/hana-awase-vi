@@ -95,6 +95,9 @@ Dịch, hiệu đính và kiểm tra nhất quán kịch bản, lời thoại, l
 
 6. **Rà soát lỗi & quy tắc dấu câu trước khi giao bản dịch (tránh vết xe đổ bản tiếng Anh)**
    * **Dấu gạch dài đôi `——` (`――`) trong nguyên tác tiếng Nhật:** Không giữ nguyên `——`; luôn nhìn sang **bản tiếng Anh** để bắt chước đúng cách ngắt dấu (dùng gạch ngang đơn `—` khi ngắt lời đột ngột, dấu ba chấm `...` khi bỏ lửng, hoặc tách câu theo cách bản Anh xử lý).
+   * **Ngoặc cho tiêu đề, biệt danh, tên bộ bài:** Luôn dùng `[]`; không dùng ngoặc của tiếng Nhật/Trung (`【】`, `［］`, `《》`, `〔〕`).
+   * **Dấu chấm `。`:** Đây là dấu của tiếng Nhật, không dùng trong bản tiếng Việt. `...。` viết thành `...`; câu thường kết bằng dấu `.`.
+   * Hai quy tắc trên chỉ áp dụng cho **cột/bản tiếng Việt**; cột tiếng Nhật và tiếng Trung giữ nguyên.
    * Kiểm tra tính nhất quán với **quy tắc của thế giới và nguyên tắc nhân vật** — đặc biệt ở các cảnh ẩn dụ/ngụ ý tình dục (ví dụ: không dịch lệch thành OOC trái với quy tắc giữ sự "thuần khiết" cho Minamo của Karakurenai).
    * Đảm bảo **không "tẩy trắng" (sanitize)** lời thoại toxic, ích kỷ hay áp bức vốn có của nhân vật.
    * Kiểm tra lại chính tả, dấu câu, thuật ngữ lore (không lẫn *Inorigo* và *Inoko*, không đổi tên các khái niệm vòng lặp giữa chừng) và độ mượt khi đọc thành tiếng.
