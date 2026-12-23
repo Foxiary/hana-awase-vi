@@ -49,11 +49,11 @@ python battle_mod.py dump\romfs\allscr.mrg mod\romfs\allscr.mrg --skip-battle
 python battle_mod.py dump\romfs\allscr.mrg mod\romfs\allscr.mrg --max-stats
 ```
 
-- `--skip-battle`: trận trong cốt truyện tự tính là thắng. Trận mà thua cũng ra một kết cục riêng thì vẫn phải đánh; thêm `--skip-all` để bỏ luôn trận đó (luôn thắng).
+- `--skip-battle`: trận trong cốt truyện tự tính là thắng. Trận mà thua cũng ra một kết cục riêng thì vẫn phải đánh; thêm `--skip-all` để bỏ luôn trận đó (luôn thắng). Phòng xếp hạng (Hana Utsushi Ranking) cũng bị bỏ qua: chọn vào là truyện đi tiếp, nên không xem được các cảnh phụ với đối thủ trong phòng này. Muốn giữ phòng thì thêm `--keep-ranking`.
 - `--max-stats`: vẫn đánh bài, nhưng sáu chỉ số lên mức tối đa ngay trước mỗi trận. Chỉ số được lưu vào save, gỡ mod không trả lại như cũ.
-- Dùng cả hai cờ cùng lúc được. Phòng xếp hạng (ranking) không bị bỏ qua.
+- Dùng cả hai cờ cùng lúc được. Kèm `--keep-ranking` thì ngoài trận kể trên chỉ còn đánh ở phòng xếp hạng, với chỉ số tối đa.
 
-Trạng thái: đã build và đối chiếu file trên Vol. 2 (Himeutsugi, title ID `01008D8019CCE000`), chưa chạy thử trong game. Vol. 3 chưa thử; nếu kịch bản khác dạng, công cụ báo lỗi và không ghi file.
+Trạng thái: bản cho Vol. 2 (Himeutsugi, title ID `01008D8019CCE000`) đã qua được hai trận đầu trong game (giả lập Astris); phần bỏ phòng xếp hạng và `--max-stats` mới đối chiếu file, chưa thử trong game. Vol. 3 chưa thử; nếu kịch bản khác dạng, công cụ báo lỗi và không ghi file.
 
 ## Các file
 

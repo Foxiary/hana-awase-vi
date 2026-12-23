@@ -5,17 +5,20 @@ the tool stops with an error when it does not find what it expects.
 
 A story battle is one statement, followed by the branch on its result:
   _FEXT(`026:1,`237:<battle>,parameter:{...};_GOTS(_D990,<label if won>,<label if lost>;
-F990 (= _D990) holds the result, 0 = won. `026:2 is the ranking room; it is left as it is.
+F990 (= _D990) holds the result, 0 = won. `026:2 opens the ranking room, which the story also sends you to.
 
 --skip-battle  the battle becomes "result = won". A battle whose lost branch is a scene of its own, not
                __GameOver, decides which ending you get, so it stays playable unless --skip-all is given.
+               The ranking room is left at once, the way its menu's "Close" does, so its side scenes are
+               not shown; --keep-ranking leaves it playable.
 --max-stats    sets the EXP of the six stats to the cap just before each story battle. The code goes into
                __WAZA_OPEN, a block of the debug menu that the retail game never reaches. The stats are
                saved, so the ranking room has them too after the first story battle.
 
 Every script keeps its length, so the label tables and existing saves stay valid.
 
-Usage:  python battle_mod.py <allscr.mrg> <out allscr.mrg> [--skip-battle | --skip-all] [--max-stats]
+Usage:  python battle_mod.py <allscr.mrg> <out allscr.mrg> [--skip-battle | --skip-all] [--keep-ranking]
+                                                                [--max-stats]
 """
 import argparse
 import re
@@ -31,6 +34,9 @@ DEBUG_SCRIPT = 'START'  # its battle calls belong to the debug menu
 SPARE_BLOCK = '__WAZA_OPEN'
 
 BATTLE = re.compile(rb'(_FEXT\([^;]*;)_GOTS\(_D990,(\w+),(\w+);')
+# The statement after it is the first test of the room's result, not reached any more: room for the jump.
+RANKING = re.compile(rb'_FEXT\(`026:2,[^;]*;_IF__\(F873,[^;]*;')
+LEAVE_RANKING = '_GOTO(__RankingFinal;'
 WON = '_WKST(F990,%s;'
 # What the battle would have cleared: particles (any id of that group stops them all), then layer effects.
 CLEAR = '_KEF1(`237:0140,`246:0;_KEF1(`246:0;'
@@ -91,13 +97,13 @@ def patch_spare_block(text):
     return text[:m.start(1)] + fill(code, '_FRET(;', len(m[1])) + text[m.end(1):]
 
 
-def patch(data, skip=False, skip_all=False, stats=False):
+def patch(data, skip=False, skip_all=False, stats=False, skip_ranking=False):
     """-> (the patched allscr.mrg, [(script, battle, 'skipped' or 'played', won label, lost label)])"""
     parts = split(data)
     if join(parts) != data:
         raise ValueError('container layout not reproduced')
     names = [parts[0][i:i + 64].split(b'\0')[0].decode('latin1') for i in range(0, len(parts[0]) - 63, 64)]
-    log, spare = [], 0
+    log, spare, rooms = [], 0, 0
     for k in range(3, len(parts)):
         name, old = names[k - 3], unpack(parts[k])
         if name == DEBUG_SCRIPT:
@@ -109,11 +115,18 @@ def patch(data, skip=False, skip_all=False, stats=False):
             calls = [c for c in re.findall(rb'_FEXT\([^;]*;', old) if b'`026:1' in c]
             if len(calls) != len(log) - before:
                 raise ValueError('%s: a battle call is not in the expected form' % name)
+            if skip_ranking and RANKING.search(new):
+                if b'01(__RankingFinal;' not in new:
+                    raise ValueError('%s: __RankingFinal not found' % name)
+                new, n = RANKING.subn(lambda m: fill(LEAVE_RANKING, '', len(m[0])), new)
+                rooms += n
         assert len(new) == len(old)
         if new != old:
             parts[k] = pack(new)
     if not log or spare != 1:
         raise ValueError('no story battles found: not a Hana Awase New Moon allscr.mrg?')
+    if skip_ranking and not rooms:
+        raise ValueError('the ranking room is not in the expected form')
     return join(parts), log
 
 
@@ -123,21 +136,24 @@ def main(argv):
     ap.add_argument('dst')
     ap.add_argument('--skip-battle', action='store_true')
     ap.add_argument('--skip-all', action='store_true')
+    ap.add_argument('--keep-ranking', action='store_true')
     ap.add_argument('--max-stats', action='store_true')
     a = ap.parse_args(argv)
-    if not (a.skip_battle or a.skip_all or a.max_stats):
+    skip = a.skip_battle or a.skip_all
+    if not (skip or a.max_stats):
         ap.error('nothing to do: give --skip-battle, --skip-all or --max-stats')
     with open(a.src, 'rb') as f:
         data = f.read()
     try:
-        out, log = patch(data, a.skip_battle, a.skip_all, a.max_stats)
+        out, log = patch(data, a.skip_battle, a.skip_all, a.max_stats, skip and not a.keep_ranking)
     except ValueError as e:
         sys.exit('%s: %s' % (a.src, e))
     with open(a.dst, 'wb') as f:
         f.write(out)
     skipped = [r for r in log if r[2] == 'skipped']
-    print('%s: %d story battles, %d skipped%s' % (a.dst, len(log), len(skipped),
-                                                  ', maximum stats' if a.max_stats else ''))
+    print('%s: %d story battles, %d skipped%s%s' % (a.dst, len(log), len(skipped),
+                                                    ', ranking room skipped' if skip and not a.keep_ranking else '',
+                                                    ', maximum stats' if a.max_stats else ''))
     if a.skip_battle and not a.skip_all:
         for name, number, state, won, lost in log:
             if state == 'played':
