@@ -1,27 +1,30 @@
-"""Relabel the Traditional Chinese language button of Hana Awase New Moon -Karakurenai- to "Tiếng Việt".
+"""Relabel the Traditional Chinese language button of Hana Awase New Moon to "Tiếng Việt".
 
 Usage:  python vi_buttons.py <original romfs dir> <output romfs dir> [preview dir]
         -> vi_pac.hed, vi_pac.mrg (and PNG previews of the two pictures)
 
 The buttons are pictures inside romfs/allpac.mrg (2.2 GB): LANG_SEL.MRG (the first-boot screen) and
-CONF_PARTS_3.MRG (Config > TEXT). A mod replaces whole files, so instead of allpac this writes a
+CONF_PARTS_2.MRG in Vol. 2, CONF_PARTS_3.MRG in Vol. 3 (Config > TEXT). A mod replaces whole files, so instead of allpac this writes a
 second archive holding only those two; vi_exe.py makes the game read them from there (IDS order).
 
 The formats are in mrg.py, mzx0.py and picture.py.
 """
+import fnmatch
 import os
 import sys
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-from mrg import archive_build, archive_read, join, split
+from mrg import archive_build, archive_names, archive_read, join, split
 from picture import Picture
 
 LABEL = 'Tiếng Việt'
-FONT = r'C:\Windows\Fonts\times.ttf'
-# (name, number in allpac); the position here is the entry number in vi_pac (vi_exe.py uses both)
-FILES = (('LANG_SEL.MRG', 17), ('CONF_PARTS_3.MRG', 7))
+# Times New Roman, on Windows and on macOS
+FONTS = (r'C:\Windows\Fonts\times.ttf', '/System/Library/Fonts/Supplemental/Times New Roman.ttf')
+# (name, number in allpac), the same numbers in both games; the position here is the entry number in
+# vi_pac (vi_exe.py uses both)
+FILES = (('LANG_SEL.MRG', 17), ('CONF_PARTS_?.MRG', 7))
 
 
 def background(cells, rect, clear=None):
@@ -44,7 +47,7 @@ def background(cells, rect, clear=None):
 def lettering(size, baseline, centre, px, widest, outline, drop):
     """White serif text with the game's dark outline and drop shadow, on a transparent layer."""
     s = 4                                            # supersampling
-    font = ImageFont.truetype(FONT, px * s)
+    font = ImageFont.truetype(next(f for f in FONTS if os.path.exists(f)), px * s)
     left, _, right, _ = font.getbbox(LABEL, anchor='ls')
     squeeze = min(1.0, widest * s / (right - left))
     wide = Image.new('L', (int(size[0] * s / squeeze), size[1] * s), 0)
@@ -101,13 +104,16 @@ def build_conf(blob):
 
 
 def main(romfs, out, preview=None):
-    build = {'LANG_SEL.MRG': build_lang_sel, 'CONF_PARTS_3.MRG': build_conf}
+    build = {17: build_lang_sel, 7: build_conf}
+    hed = os.path.join(romfs, 'allpac.hed')
+    names = archive_names(hed)
     files = []
-    for name, number in FILES:
-        index, blob = archive_read(os.path.join(romfs, 'allpac.hed'), name)
-        assert index == number, (name, index)
+    for pattern, number in FILES:
+        name = names[number].upper()
+        assert fnmatch.fnmatch(name, pattern), (number, name)
+        index, blob = archive_read(hed, number)
         assert join(split(blob)) == blob[:len(join(split(blob)))], name + ': cannot rebuild'
-        new, pic = build[name](blob)
+        new, pic = build[number](blob)
         files.append(new)
         if preview:
             os.makedirs(preview, exist_ok=True)

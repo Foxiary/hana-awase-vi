@@ -1,6 +1,10 @@
-"""Patch exefs/main of Hana Awase New Moon -Karakurenai- (0100380019CD0000, v0) for Vietnamese text.
+"""Patch exefs/main of Hana Awase New Moon for Vietnamese text.
 
-Usage:  python vi_exe.py <original main> <output main>
+Usage:  python vi_exe.py <original main> <output main> <vn_font.ttf>
+
+Works on the v0 executable of two games, told apart by their build ID (GAMES):
+  Vol. 2 -Himeutsugi-   01008D8019CCE000
+  Vol. 3 -Karakurenai-  0100380019CD0000
 
 The game draws text with the Switch's shared system fonts, which have no glyph for most Vietnamese
 letters. Vietnamese takes the Traditional Chinese slot; Japanese, English and Simplified Chinese
@@ -20,9 +24,11 @@ stay as they were. Changes:
 6. The relabelled button pictures come from a second archive, romfs/vi_pac.hed + .mrg
    (vi_buttons.py), registered next to allpac.
 
-The new code sits in the unused bytes after .text, its data in the unused bytes after .rodata, and
-both segment sizes are enlarged to cover them. Ryujinx only loads bytes inside the segment sizes, so
-this has to be a whole main, not an IPS.
+The new data sits in the unused bytes after .rodata. The new code sits in the unused bytes after
+.text (Vol. 3) or, where those are too few, in a function that the executable holds several times
+(Vol. 2: its first instruction becomes a jump to a twin, the rest is free). The segment sizes are
+enlarged to cover the additions. Ryujinx only loads bytes inside the segment sizes, so this has to be
+a whole main, not an IPS.
 """
 import hashlib
 import struct
@@ -34,45 +40,83 @@ from fontTools.ttLib import TTFont
 from a64 import assemble
 from vi_buttons import FILES
 
-BUILD_ID = 'bc3d991826a886eae170a3cea60990e2fce73af3'
-TEXT_END, TEXT_NEW = 0x160CB0, 0x161000
-RO_BASE, RO_SIZE, RO_NEW = 0x161000, 0x140578, 0x141000
-WIDTHS = 0x26A698                       # float[95], ASCII 0x20..0x7E, 72 units = 1 em
-
 # Measured on screenshots of the dialogue box, in pixels of a 1920x1080 screen: a letter moves the pen
 # by its advance x X_EM plus the SPACING the game adds, and a line wraps at about WRAP_UNITS of the
 # table. LINE_PX is how wide such a line may be: lower it for a wider right margin.
 X_EM, SPACING, WRAP_UNITS, LINE_PX = 28.0, 4.32, 2952, 1420
 FONT_PATH = b'rom:/vn_font.ttf\0'
-LANG_CURSOR = 0x8B9E00                  # int in .bss: 0 Japanese, 1 English, 2/3 Chinese
 LANG_FIELD = 0x44                       # s16 in the settings block: the language, same numbers
 VI_FLAG = 0x196                         # s16 in the settings block, unused by the game: Vietnamese
 ENGLISH, VI_SLOT = 1, 2                 # VI_SLOT = script_text language and button of Vietnamese
 PACK_SLOT = 12                          # free archive slot; a file of it is (slot - 6) << 16 | entry
 PACK_NAMES = (b'vi_pac.hed\0', b'vi_pac.mrg\0')
 
-# imports and functions of the game
-OPEN_FILE, GET_FILE_SIZE, READ_FILE, CLOSE_FILE = 0x15F770, 0x15FAB0, 0x15FD70, 0x15F6C0
-GET_ALLOCATOR = 0x10EA30
-OPEN_ARCHIVE, LOAD_FILE = 0xD1F70, 0xBFF70
-
-# (address, original word, label of the routine to call, comment)
+# What each hook replaces: (label of the routine to call, original word, comment). The addresses are in
+# GAMES, in this order.
 HOOKS = [
-    (0x0DF1F4, 0x52800020, 'font',  'mov w0, #1        -> bl font (returns w0 = 1)'),
-    (0x0DB168, 0x7101FEFF, 'brk',   'cmp w23, #0x7f    -> bl brk, first wrap pass'),
-    (0x0DB198, 0x510082E8, 'width', 'sub w8, w23, #0x20 -> bl width, first wrap pass'),
-    (0x0DB5D0, 0x7101FEFF, 'brk',   'cmp w23, #0x7f, second wrap pass'),
-    (0x0DB600, 0x510082E8, 'width', 'sub w8, w23, #0x20, second wrap pass'),
-    (0x0DC284, 0x510082E8, 'width', 'sub w8, w23, #0x20, ruby text'),
-    (0x0BA3F4, 0x52800A08, 'lang',  'mov w8, #0x50     -> bl lang, entering the language screen'),
-    (0x0BA47C, 0x7900892A, 'first', 'strh w10, [x9, #0x44], language screen confirmed'),
-    (0x0377EC, 0x79008A68, 'config', 'strh w8, [x19, #0x44], language button of Config'),
-    (0x034F88, 0x79C08A69, 'shown', 'ldrsh w9, [x19, #0x44], button Config highlights'),
-    (0x0665B0, 0x79C08AA2, 'text',  'ldrsh w2, [x21, #0x44], language of a script_text line'),
-    (0x0C52C8, 0x9400332A, 'pack',  'bl open_archive(allpac) -> bl pack'),
-    (0x0BFF70, 0xA9BC7BFD, 'file',  'first instruction of load_file -> b file'),
+    ('font',   0x52800020, 'mov w0, #1        -> bl font (returns w0 = 1)'),
+    ('brk',    0x7101FEFF, 'cmp w23, #0x7f    -> bl brk, first wrap pass'),
+    ('width',  0x510082E8, 'sub w8, w23, #0x20 -> bl width, first wrap pass'),
+    ('brk',    0x7101FEFF, 'cmp w23, #0x7f, second wrap pass'),
+    ('width',  0x510082E8, 'sub w8, w23, #0x20, second wrap pass'),
+    ('width',  0x510082E8, 'sub w8, w23, #0x20, ruby text'),
+    ('lang',   0x52800A08, 'mov w8, #0x50     -> bl lang, entering the language screen'),
+    ('first',  0x7900892A, 'strh w10, [x9, #0x44], language screen confirmed'),
+    ('config', 0x79008A68, 'strh w8, [x19, #0x44], language button of Config'),
+    ('shown',  0x79C08A69, 'ldrsh w9, [x19, #0x44], button Config highlights'),
+    ('text',   0x79C08AA2, 'ldrsh w2, [x21, #0x44], language of a script_text line'),
+    ('pack',   0x9400332A, 'bl open_archive(allpac) -> bl pack'),
+    ('file',   0xA9BC7BFD, 'first instruction of load_file -> b file'),
 ]
 ENTRY_HOOKS = {'file'}                  # reached with b, not bl
+
+
+class Game:
+    """Addresses in one executable. text_new and ro_new are the enlarged segment sizes."""
+
+    def __init__(self, name, text_end, text_new, ro_base, ro_size, ro_new, widths, lang_cursor,
+                 open_file, get_file_size, read_file, close_file, get_allocator, open_archive, load_file,
+                 hooks, twins=None):
+        self.name = name
+        self.text_end, self.text_new = text_end, text_new
+        self.ro_base, self.ro_size, self.ro_new = ro_base, ro_size, ro_new
+        self.widths = widths                    # float[95], ASCII 0x20..0x7E, 72 units = 1 em
+        self.lang_cursor = lang_cursor          # int in .bss: 0 Japanese, 1 English, 2/3 Chinese
+        self.open_file, self.get_file_size = open_file, get_file_size
+        self.read_file, self.close_file = read_file, close_file
+        self.get_allocator = get_allocator
+        self.open_archive, self.load_file = open_archive, load_file
+        self.hooks = hooks                      # addresses, in the order of HOOKS
+        self.twins = twins                      # (function to overwrite, identical function, size)
+        assert len(hooks) == len(HOOKS)
+
+    def code_space(self):
+        """-> (start, end) of the bytes the new code may use."""
+        if self.twins:
+            spare, _, size = self.twins
+            return spare + 4, spare + size
+        return self.text_end, self.text_new
+
+
+GAMES = {
+    '5da368ccad8c1ac9cbdd6d42ec89ae2a3e55e5c5': Game(
+        'Vol. 2 -Himeutsugi- 01008D8019CCE000 v0',
+        text_end=0x160F60, text_new=0x160F60, ro_base=0x161000, ro_size=0x12F2F8, ro_new=0x130000,
+        widths=0x259418, lang_cursor=0x886AF0,
+        open_file=0x15FA20, get_file_size=0x15FD60, read_file=0x160020, close_file=0x15F970,
+        get_allocator=0x10ECE0, open_archive=0xD2220, load_file=0xC0220,
+        hooks=(0x0DF4A4, 0x0DB418, 0x0DB448, 0x0DB880, 0x0DB8B0, 0x0DC534, 0x0BA684, 0x0BA70C,
+               0x037B4C, 0x03513C, 0x0667C0, 0x0C5578, 0x0C0220),
+        twins=(0x13EF0C, 0x12BFC4, 1712)),
+    'bc3d991826a886eae170a3cea60990e2fce73af3': Game(
+        'Vol. 3 -Karakurenai- 0100380019CD0000 v0',
+        text_end=0x160CB0, text_new=0x161000, ro_base=0x161000, ro_size=0x140578, ro_new=0x141000,
+        widths=0x26A698, lang_cursor=0x8B9E00,
+        open_file=0x15F770, get_file_size=0x15FAB0, read_file=0x15FD70, close_file=0x15F6C0,
+        get_allocator=0x10EA30, open_archive=0xD1F70, load_file=0xBFF70,
+        hooks=(0x0DF1F4, 0x0DB168, 0x0DB198, 0x0DB5D0, 0x0DB600, 0x0DC284, 0x0BA3F4, 0x0BA47C,
+               0x0377EC, 0x034F88, 0x0665B0, 0x0C52C8, 0x0BFF70)),
+}
 
 
 def set_language(label, settings, chosen):
@@ -141,7 +185,7 @@ def table_bytes():
     return out + bytes(8)
 
 
-def cave_source():
+def cave_source(game):
     return [
         # ---- font: load vn_font.ttf as font 0 of face 0.  x19 = font manager, x22 = &faceCount
         'font:',
@@ -153,14 +197,14 @@ def cave_source():
         ('addlo', 'x1', 'x1', 'path'),
         ('add', 'x0', 'sp', 0x20),
         ('movz', 'w2', 1),                          # OpenMode_Read
-        ('bl', OPEN_FILE),
+        ('bl', game.open_file),
         ('cbnz', 'w0', 'done'),
         ('ldr', 'x1', 'sp', 0x20),
         ('add', 'x0', 'sp', 0x28),                  # file size
-        ('bl', GET_FILE_SIZE),
+        ('bl', game.get_file_size),
         ('cbnz', 'w0', 'close'),
         ('movz', 'w0', 1),
-        ('bl', GET_ALLOCATOR),
+        ('bl', game.get_allocator),
         ('ldr', 'x8', 'x0'),
         ('ldr', 'x1', 'sp', 0x28),
         ('movz', 'w2', 0x100),                      # alignment
@@ -173,7 +217,7 @@ def cave_source():
         ('mov', 'x1', 'xzr'),
         ('mov', 'x2', 'x23'),
         ('ldr', 'x3', 'sp', 0x28),
-        ('bl', READ_FILE),
+        ('bl', game.read_file),
         ('cbnz', 'w0', 'close'),
         ('ldr', 'w8', 'x22', 4),                    # fonts in face 0 (a face holds 16)
         ('cmp', 'w8', 15),
@@ -198,7 +242,7 @@ def cave_source():
         ('str', 'x11', 'x10'),
         'close:',
         ('ldr', 'x0', 'sp', 0x20),
-        ('bl', CLOSE_FILE),
+        ('bl', game.close_file),
         'done:',
         ('ldp', 'x23', 'x24', 'sp', 0x10),
         ('ldp.post', 'x29', 'x30', 'sp', 0x40),
@@ -207,8 +251,8 @@ def cave_source():
 
         # ---- lang: language screen cursor on Vietnamese; w8 = the screen state the hook replaced
         'lang:',
-        ('adrp', 'x9', LANG_CURSOR),
-        ('addlo', 'x9', 'x9', LANG_CURSOR),
+        ('adrp', 'x9', game.lang_cursor),
+        ('addlo', 'x9', 'x9', game.lang_cursor),
         ('movz', 'w8', VI_SLOT),
         ('str', 'w8', 'x9'),
         ('movz', 'w8', 0x50),
@@ -267,13 +311,13 @@ def cave_source():
         # ---- pack: open allpac (arguments already set), then vi_pac in PACK_SLOT
         'pack:',
         ('stp!', 'x29', 'x30', 'sp', -0x10),
-        ('bl', OPEN_ARCHIVE),
+        ('bl', game.open_archive),
         ('adrp', 'x0', 'hed'),
         ('addlo', 'x0', 'x0', 'hed'),
         ('adrp', 'x1', 'mrg'),
         ('addlo', 'x1', 'x1', 'mrg'),
         ('movz', 'w2', PACK_SLOT),
-        ('bl', OPEN_ARCHIVE),
+        ('bl', game.open_archive),
         ('ldp.post', 'x29', 'x30', 'sp', 0x10),
         ('ret',),
 
@@ -288,21 +332,22 @@ def cave_source():
             'file_%d:' % entry)],
         'file_go:',
         ('stp!', 'x29', 'x30', 'sp', -0x40),        # the instruction the hook replaced
-        ('b', LOAD_FILE + 4),
+        ('b', game.load_file + 4),
     ]
 
 
-def build_cave():
-    path = RO_BASE + RO_SIZE
+def build_cave(game):
+    path = game.ro_base + game.ro_size
     table = (path + len(FONT_PATH) + 7) & ~7
     data = FONT_PATH + bytes(table - path - len(FONT_PATH)) + table_bytes()
     hed = path + len(data)
     mrg = hed + len(PACK_NAMES[0])
     data += b''.join(PACK_NAMES) + bytes(32)         # open_archive reads 32 bytes of the .mrg name
-    code, labels = assemble(cave_source(), TEXT_END, {'path': path, 'table': table, 'hed': hed, 'mrg': mrg})
-    assert TEXT_END + len(code) <= TEXT_NEW, len(code)
-    assert path + len(data) <= RO_BASE + RO_NEW, len(data)
-    return code, labels, path, data
+    start, end = game.code_space()
+    code, labels = assemble(cave_source(game), start, {'path': path, 'table': table, 'hed': hed, 'mrg': mrg})
+    assert start + len(code) <= end, len(code)
+    assert path + len(data) <= game.ro_base + game.ro_new, len(data)
+    return start, code, labels, data
 
 
 def widths(font_path):
@@ -313,7 +358,6 @@ def widths(font_path):
 
 def read_nso(raw):
     assert raw[:4] == b'NSO0'
-    assert raw[0x40:0x54].hex() == BUILD_ID, 'not the v0 executable this patch was made for'
     flags = struct.unpack_from('<I', raw, 0xC)[0]
     csizes = struct.unpack_from('<III', raw, 0x60)
     segs = []
@@ -341,23 +385,40 @@ def write_nso(raw, segs):
     return bytes(head + body)
 
 
+def branch_words(text, start, size):
+    """The instructions of a function, with the target of every bl made absolute."""
+    words = struct.unpack_from('<%dI' % (size // 4), text, start)
+    return [(w >> 26, (start + 4 * i + ((w & 0x3FFFFFF) << 2)) & 0xFFFFFFF) if w >> 26 == 0x25 else w
+            for i, w in enumerate(words)]
+
+
 def patch(raw, font_path):
+    game = GAMES.get(raw[0x40:0x54].hex())
+    assert game, 'not a v0 executable this patch was made for'
     segs = read_nso(raw)
     text, ro = segs[0][1], segs[1][1]
-    assert len(text) == TEXT_END and len(ro) == RO_SIZE and segs[1][0] == RO_BASE
-    code, labels, path, data = build_cave()
-    text += code + bytes(TEXT_NEW - TEXT_END - len(code))
-    ro += data + bytes(RO_NEW - RO_SIZE - len(data))
-    for addr, original, target, _ in HOOKS:
+    assert len(text) == game.text_end and len(ro) == game.ro_size and segs[1][0] == game.ro_base
+    start, code, labels, data = build_cave(game)
+    text += bytes(game.text_new - game.text_end)
+    if game.twins:
+        spare, twin, size = game.twins
+        assert branch_words(text, spare, size) == branch_words(text, twin, size), 'not the same function'
+        text[spare:spare + 4] = assemble([('b', twin)], spare, {})[0]
+    text[start:start + len(code)] = code
+    ro += data + bytes(game.ro_new - game.ro_size - len(data))
+    for addr, (target, original, _) in zip(game.hooks, HOOKS):
         assert struct.unpack_from('<I', text, addr)[0] == original, ('unexpected instruction', hex(addr))
         branch, _ = assemble([('b' if target in ENTRY_HOOKS else 'bl', labels[target])], addr, {})
         text[addr:addr + 4] = branch
-    struct.pack_into('<95f', ro, WIDTHS - RO_BASE, *widths(font_path))
+    struct.pack_into('<95f', ro, game.widths - game.ro_base, *widths(font_path))
+    print(game.name)
     return write_nso(raw, segs)
 
 
 if __name__ == '__main__':
-    src, dst, font = sys.argv[1], sys.argv[2], sys.argv[3]
+    if len(sys.argv) != 4:
+        sys.exit(__doc__)
+    src, dst, font = sys.argv[1:]
     out = patch(open(src, 'rb').read(), font)
     open(dst, 'wb').write(out)
     print('%s: %d bytes' % (dst, len(out)))

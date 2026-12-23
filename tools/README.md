@@ -1,6 +1,11 @@
-# Công cụ và bản mod tiếng Việt cho Vol. 3
+# Công cụ và bản mod tiếng Việt cho Vol. 2 và Vol. 3
 
-Hana Awase New Moon -Karakurenai Utsutsu Volume- (Nintendo Switch, title ID `0100380019CD0000`, v0).
+Hana Awase New Moon (Nintendo Switch), bản v0:
+
+| Tập | Title ID |
+|---|---|
+| Vol. 2 -Himeutsugi Volume- | `01008D8019CCE000` |
+| Vol. 3 -Karakurenai Utsutsu Volume- | `0100380019CD0000` |
 
 Bạn cần tự dump `romfs` và `exefs` từ bản game của mình. File của game và bản mod đã build không nằm trong repo; bản thử đóng gói sẵn ở trang [Releases](https://github.com/Foxiary/hana-awase-vi/releases).
 
@@ -11,13 +16,16 @@ Bạn cần tự dump `romfs` và `exefs` từ bản game của mình. File củ
 - Khi chọn Tiếng Việt, menu và tên nhân vật mặc định hiển thị theo bản tiếng Anh.
 - File chạy được vá để nạp thêm `vn_font.ttf` (font hệ thống của Switch thiếu chữ Việt), ngắt dòng theo từ và chừa mép phải.
 
-Trạng thái: bản thử. Đã kiểm trên Ryujinx màn chọn ngôn ngữ; lời thoại và màn Config chưa được kiểm hết; chưa thử trên máy Switch thật.
+Trạng thái: bản thử, chưa thử trên máy Switch thật.
+
+- Vol. 3: đã kiểm trên Ryujinx màn chọn ngôn ngữ; lời thoại và màn Config chưa được kiểm hết.
+- Vol. 2: đã build và chạy giả lập từng đoạn mã được vá, chưa chạy trong game.
 
 ## Build
 
-Cần Python 3 và `pip install -r requirements.txt`. `vi_font.py` cần `Roboto-Regular.ttf` (Apache License 2.0); `vi_buttons.py` dùng font Times New Roman của Windows.
+Cần Python 3 và `pip install -r requirements.txt`. `vi_font.py` cần `Roboto-Regular.ttf` (Apache License 2.0); `vi_buttons.py` dùng font Times New Roman có sẵn trong Windows và macOS.
 
-Trong các lệnh dưới, `dump\` là bản game đã dump, `mod\` là thư mục kết quả. Chạy trong thư mục `tools`.
+Các lệnh giống nhau cho cả hai tập, công cụ tự nhận ra tập từ file game. Trong các lệnh dưới, `dump\` là bản game đã dump, `mod\` là thư mục kết quả. Chạy trong thư mục `tools`.
 
 ```powershell
 mkdir mod\romfs, mod\exefs
@@ -29,14 +37,15 @@ python vi_exe.py dump\exefs\main mod\exefs\main mod\romfs\vn_font.ttf
 
 `sheet.xlsx` là cả bảng dịch tải về (trong Google Sheets: Tệp > Tải xuống > Microsoft Excel). Bảng chia tab theo route; script đọc mọi tab đang hiện có các cột `ID`, `English`, `Tiếng Việt`, bỏ qua tab ẩn, và ghép theo `ID` nên thứ tự tab không quan trọng. Mỗi dòng phải có đúng một lần. Hàng có `ID` không phải số (tab `Poems`, chữ lấy từ ảnh) được bỏ qua. Cũng nhận một hoặc nhiều file CSV. Ô tiếng Việt để trống thì game hiện câu tiếng Anh.
 
-`vi_exe.py` chỉ nhận đúng file `main` của bản v0 (kiểm bằng build ID).
+`vi_exe.py` chỉ nhận đúng file `main` của bản v0 của hai tập trên (kiểm bằng build ID).
 
 ## Cài
 
 | Máy | Chép `exefs` và `romfs` vào |
 |---|---|
-| Ryujinx | `%APPDATA%\Ryujinx\mods\contents\0100380019cd0000\Vietnamese\` |
-| Switch (Atmosphère) | `atmosphere\contents\0100380019CD0000\` |
+| Ryujinx | `%APPDATA%\Ryujinx\mods\contents\<title id>\Vietnamese\` |
+| Astris (macOS) | `~/Documents/Ryujinx/mods/contents/<title id>/Vietnamese/` |
+| Switch (Atmosphère) | `atmosphere\contents\<TITLE ID>\` |
 
 Gỡ mod thì xoá thư mục vừa chép. Nếu save đang chọn Tiếng Việt, game gốc sẽ chạy bằng tiếng Anh.
 
