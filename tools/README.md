@@ -49,20 +49,24 @@ python vi_exe.py dump\exefs\main mod\exefs\main mod\romfs\vn_font.ttf
 
 Gỡ mod thì xoá thư mục vừa chép. Nếu save đang chọn Tiếng Việt, game gốc sẽ chạy bằng tiếng Anh.
 
-## Bỏ qua trận đánh bài, tối đa chỉ số
+## Tự thắng trận đánh bài, tối đa chỉ số
 
-`battle_mod.py` vá `romfs\allscr.mrg`. Đây là bản mod riêng, không đụng file nào của bản tiếng Việt nên cài chung được.
+`battle_mod.py` tạo một bản mod riêng, cài chung được với bản tiếng Việt. `dump` cần có `exefs\main` và `romfs\allscr.mrg`.
 
 ```powershell
-python battle_mod.py dump\romfs\allscr.mrg mod\romfs\allscr.mrg --skip-battle
-python battle_mod.py dump\romfs\allscr.mrg mod\romfs\allscr.mrg --max-stats
+python battle_mod.py dump mod\SkipBattle --skip-battle
+python battle_mod.py dump mod\MaxStats --max-stats
 ```
 
-- `--skip-battle`: trận trong cốt truyện tự tính là thắng. Trận mà thua cũng ra một kết cục riêng thì vẫn phải đánh; thêm `--skip-all` để bỏ luôn trận đó (luôn thắng). Phòng xếp hạng (Hana Utsushi Ranking) cũng bị bỏ qua: chọn vào là truyện đi tiếp, nên không xem được các cảnh phụ với đối thủ trong phòng này. Muốn giữ phòng thì thêm `--keep-ranking`.
-- `--max-stats`: vẫn đánh bài, nhưng sáu chỉ số lên mức tối đa ngay trước mỗi trận. Chỉ số được lưu vào save, gỡ mod không trả lại như cũ.
-- Dùng cả hai cờ cùng lúc được. Kèm `--keep-ranking` thì ngoài trận kể trên chỉ còn đánh ở phòng xếp hạng, với chỉ số tối đa.
+- `--skip-battle`: trận vẫn mở, nhưng dựng xong bàn bài là tính thắng luôn, không phải đánh lá nào. Sau đó là phần có sẵn của game: màn thắng, điểm thưởng, thứ hạng, phần mở khoá sau trận, màn chia điểm vào chỉ số. Áp dụng cho cả trận trong cốt truyện lẫn phòng xếp hạng (Hana Utsushi Ranking). Kết quả là file `exefs\<build ID>.ips`.
+- Bật/tắt ngay trong game (Vol. 2): **Config → OPTION → Auto-win Battles**, dòng nằm dưới bảng phím. Mặc định là ON; đổi xong có tác dụng từ trận kế tiếp. Lựa chọn lưu cùng phần cài đặt của game, ở một ô game không dùng; nút "Return to Default Settings" đưa về ON. Tên dòng được ghép từ chữ trong các hình có sẵn của game nên cùng kiểu với các dòng khác; khi game để tiếng Nhật hoặc tiếng Trung, các hình đó không được nạp nên tên dòng vẽ bằng font thường. Volume chưa có địa chỉ trong `SWITCHES` thì luôn tự thắng, không có công tắc.
+- `--max-stats`: vẫn đánh bài, nhưng sáu chỉ số lên mức tối đa ngay trước mỗi trận trong cốt truyện. Kết quả là file `romfs\allscr.mrg`. Chỉ số được lưu vào save, gỡ mod không trả lại như cũ.
+- Dùng cả hai cờ cùng lúc được.
+- Ở route Mizuchi (Vol. 2) có trận số 33 mà thắng hay thua đều ra bad end, mỗi bên một kết cục. Muốn xem kết cục khi thua thì chuyển Auto-win Battles sang OFF trước trận đó.
 
-Trạng thái: bản cho Vol. 2 (Himeutsugi, title ID `01008D8019CCE000`) đã qua được hai trận đầu trong game (giả lập Astris); phần bỏ phòng xếp hạng và `--max-stats` mới đối chiếu file, chưa thử trong game. Vol. 3 chưa thử; nếu kịch bản khác dạng, công cụ báo lỗi và không ghi file.
+Cài như bản tiếng Việt, mỗi mod một thư mục, ví dụ `...\<title id>\SkipBattle\`. Trên Switch thật, file `.ips` để ở `atmosphere\exefs_patches\SkipBattle\`.
+
+Trạng thái: bản cho Vol. 2 (Himeutsugi) đã tự thắng được trong game trên Astris, cài cùng bản tiếng Việt; công tắc trong Config mới chạy trên mô phỏng, chưa thử trong game; `--max-stats` chưa thử trong game. Vol. 3 chưa thử; nếu file game khác dạng, công cụ báo lỗi và không ghi file.
 
 ## Các file
 
@@ -72,8 +76,8 @@ Trạng thái: bản cho Vol. 2 (Himeutsugi, title ID `01008D8019CCE000`) đã q
 | `hanaawase_speakers.py` | Tìm người nói của từng dòng từ kịch bản; bảng tên nằm trong file |
 | `hanaawase_speaker_map.csv` | Mã khung tên → nhân vật, kèm căn cứ |
 | `vi_text.py`, `vi_buttons.py`, `vi_exe.py`, `vi_font.py` | Bốn bước build ở trên |
-| `battle_mod.py` | Bỏ qua trận đánh bài hoặc tối đa chỉ số (mục trên) |
-| `a64.py` | Trình hợp dịch AArch64 nhỏ cho `vi_exe.py` |
+| `battle_mod.py` | Tự thắng trận đánh bài hoặc tối đa chỉ số (mục trên) |
+| `a64.py` | Trình hợp dịch AArch64 nhỏ cho `vi_exe.py` và `battle_mod.py` |
 | `mrg.py`, `mzx0.py`, `scripttext.py`, `allscr.py`, `picture.py` | Phần chung của engine HuneX |
 
 Năm file cuối cũng nằm ở [Otome Translator](https://github.com/Foxiary/Otome-Translator), thư mục `engines/hunex`. Sửa ở một nơi thì chép sang nơi kia.

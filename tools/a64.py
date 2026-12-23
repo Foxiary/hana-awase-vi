@@ -1,4 +1,4 @@
-"""A very small AArch64 assembler: only the instructions vi_exe.py uses, with labels."""
+"""A very small AArch64 assembler: only the instructions vi_exe.py and battle_mod.py use, with labels."""
 import struct
 
 X = {'x%d' % i: i for i in range(31)}
@@ -93,6 +93,8 @@ def encode(op, args, pc, labels):
         assert sf and off % 8 == 0 and -64 <= off // 8 < 64
         base = {'stp': 0xA9000000, 'ldp': 0xA9400000, 'stp!': 0xA9800000, 'ldp.post': 0xA8C00000}[op]
         return base | (((off // 8) & 0x7F) << 15) | (t2 << 10) | (n << 5) | t
+    if op == 'fmov':                                  # fmov sN, wM
+        return 0x1E270000 | (reg(args[1])[0] << 5) | int(args[0][1:])
     if op == 'adrp':
         d, _ = reg(args[0])
         imm = (lab(args[1]) >> 12) - (pc >> 12)
