@@ -5,13 +5,16 @@ Kho lưu trữ quy chuẩn dịch thuật, skill dự án và tiến độ Việ
 ## Cấu trúc thư mục
 
 * `.agents/skills/hana-awase-vi-translate/SKILL.md` — Skill dự án quy định bảng thuật ngữ chốt cứng, giọng văn theo từng loại cảnh, voice guide từng nhân vật, bảng xưng hô không dùng "hoặc" và quy tắc dấu câu (bao gồm xử lý dấu `——` theo bản tiếng Anh và giữ nhịp thơ cho các câu đề từ/waka). Khi mở repo này làm thư mục làm việc trong Velox, skill sẽ tự động nạp và có thể chỉnh sửa trực tiếp ngay trong repo.
-* `tools/` — Công cụ tách chữ, ghi bản dịch vào game và build bản mod tiếng Việt cho Vol. 3. Xem [tools/README.md](tools/README.md).
+* `tools/` — Công cụ tách chữ, ghi bản dịch vào game và build bản mod tiếng Việt cho Vol. 2 và Vol. 3. Xem [tools/README.md](tools/README.md).
 * `docs/hana-awase-translation-note.md` — Tài liệu ghi chú tổng hợp về thế giới quan 4 phần (*Mizuchi-hen*, *Himeutsugi-hen*, *Karakurenai/Utsutsu-hen*, *Iroha-hen*), bảng thuật ngữ và quy chuẩn xưng hô.
+* `scripts/Hana Awase Vol 2 - Himeutsugi (JP_EN).xlsx` — Bảng kịch bản Vol. 2 (*Himeutsugi-hen*), **19.851 dòng**. 771 dòng đã dịch xong nhưng chưa có trong file này.
 * `scripts/Hana Awase Vol 3 - Karakurenai Utsutsu (JP_EN).xlsx` — Bảng kịch bản Vol. 3 (*Karakurenai/Utsutsu-hen*), **24.278 dòng** (nguồn dịch chính: tiếng Nhật, đối chiếu Trung/Anh).
 
-## Tải bản mod (Vol. 3)
+## Tải bản mod (Vol. 2 và Vol. 3)
 
-Bản thử đóng gói sẵn nằm ở trang [Releases](https://github.com/Foxiary/hana-awase-vi/releases). Cách cài ghi trong `README_CAI_DAT.txt` bên trong file zip.
+Bản thử đóng gói sẵn nằm ở trang [Releases](https://github.com/Foxiary/hana-awase-vi/releases), mỗi tập một file zip. Cách cài ghi trong `README_CAI_DAT.txt` bên trong file zip.
+
+Ở Vol. 2, 771 dòng đã dịch xong nhưng chưa có trong bản mod, game hiện câu tiếng Anh ở các chỗ đó.
 
 ## Tiến độ hiện tại (Vol. 3)
 

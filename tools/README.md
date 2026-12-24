@@ -19,7 +19,7 @@ Bạn cần tự dump `romfs` và `exefs` từ bản game của mình. File củ
 Trạng thái: bản thử, chưa thử trên máy Switch thật.
 
 - Vol. 3: đã kiểm trên Ryujinx màn chọn ngôn ngữ; lời thoại và màn Config chưa được kiểm hết.
-- Vol. 2: đã build và chạy giả lập từng đoạn mã được vá, chưa chạy trong game.
+- Vol. 2: đã mở được trong game trên Astris (macOS); lời thoại chưa xem hết.
 
 ## Build
 
