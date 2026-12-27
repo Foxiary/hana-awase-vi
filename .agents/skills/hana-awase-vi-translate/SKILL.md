@@ -35,23 +35,38 @@ Dịch, hiệu đính và kiểm tra nhất quán kịch bản, lời thoại, l
 | **Inorigo** (`祈り子`) / `亥の子` | Đứa trẻ hiến tế/cầu nguyện của nhà Ushi (gắn với cái chết) / người từ thế giới khác lạc tới qua "hướng Hợi" | **Inorigo** *(giữ nguyên)* / **Hợi Chi Tử** *(bài hát: **Hợi Chi Tử ca**)*; phân biệt tuyệt đối hai từ này |
 | **Mikado** (`帝`) | Thế lực tối cao | **Thiên Hoàng** *(gọi trực tiếp: **Bệ hạ**)* |
 | **Goto** (`五斗` / `五斗街`) | Tổ chức tội phạm đối địch dùng Utsurohi / khu phố của chúng | **Gotou** / **phố Gotou** |
-| **Moon** (`ツキ`) | Dòng thời gian lặp lại; cũng có nghĩa là vận may | `ツキの半身` = **Nửa Vầng Trăng**; nghĩa vận may = **vận may**. Nghĩa vòng lặp **chưa chốt**: Tập 3 phần lớn là **tuần trăng**, Tập 4 toàn bộ là **vầng trăng**, Tập 1 và 2 phần lớn là **vầng trăng**. Khi sửa tập nào thì theo cách chiếm đa số của tập đó. |
+| **Moon** (`ツキ`) | Một từ mang nhiều nghĩa: trăng, vận may, một vòng thời gian, định mệnh của một người | **Dịch theo nghĩa từng câu**, xem bảng `ツキ` bên dưới |
 | **Cage of Fate / Faults** (`運命の籠` / `ひずみ`) | Vòng lặp giam giữ số phận / sai lệch sinh ra khi phá luật vòng lặp | **Lồng Số Phận** / **Vết Nứt** |
 | **Waking World / Eternal World** (`現世` / `常世`) | Hai cõi song song trong cốt truyện | **Cõi Thực** / **Cõi Vĩnh Hằng** |
 | **5 Đội của Ngũ Quang** | Địa Tiên, Team Crane, Team Moonlight, Team Cherry Blossom, Team Phoenix | **Đội Địa Tiên**, **Đội Hạc**, **Đội Nguyệt Quang**, **Đội Hoa Anh Đào**, **Đội Phượng Hoàng** |
-| `月の瞳` | Đôi mắt hiếm có của Iroha, nhìn vào là bị mê hoặc | **Nguyệt Đồng** |
+| `月の瞳` / `ツキの瞳` | Đôi mắt mang vầng trăng, hiếm có (Iroha, Mikoto...); có ở cả hai mắt thì gọi là Vọng Nguyệt | **Nguyệt Đồng** |
 | `仇花` | Kẻ rời bỏ con đường hoa chân chính để làm điều ác, hết nước thì héo tàn | **Độc Hoa** |
 | `使い手` / `パートナー` | Người đấu bài / người bắt cặp | **bài thủ** / **partner** |
 | `華札` / `花札` | Lá bài dùng trong Hana Awase / bài hanafuda thông thường ngoài đời | **bài Hoa** / **hanafuda** *(viết thường)* |
 | `巫女` / `器` | Người phụng sự thần / thân xác chứa linh hồn | **vu nữ** / **vật chứa** *(chỉ khi `器` mang nghĩa này)* |
-| `誘い水` | "Nước" tỏa mùi hương ngọt mê hoặc đàn ông, phát ra từ Mikoto | **Dụ Thủy** |
+| `誘い水` | Thứ "nước" tỏa hương ngọt làm người khác mê muội; Mikoto, Matsurika và Himeutsugi đều có | **Dụ Thủy** |
 | `穢れ` / `浄化` | Thứ ô nhiễm do Utsurohi, tội lỗi / việc tẩy sạch nó | **tà uế** *(tính từ: **ô uế**)* / **thanh tẩy** *(không dùng "tịnh hóa")* |
 | `咎` / `カラクリ咎` | Tội lỗi / món đồ Onosada phát minh, biến được chuyện đã xảy ra thành mộng | **tội** / **Karakuri Tội** |
 | `理事長` | Kintokihana và Awahana | **Chủ tịch** *(viết hoa)* |
 | `全国大会` / `高校` / `孤児院` | — | **giải toàn quốc** / **trường cấp ba** / **cô nhi viện** |
 | `刑事` / `メイド長` | — | **thanh tra** / **Hầu gái trưởng** |
 | `泉さん` / `ミヤマカラス` | Tên người / tên loài bướm | **Minamoto** / **bướm Miyamakarasu** |
-| `フェイズ` / `リーチ` / `シナリオバトル－前編` | Từ trong phần hướng dẫn đấu bài | **pha** / **Reach** / **Trận Kịch bản - Thượng** |
+| `フェイズ` / `リーチ` / `シナリオバトル－前編` | Từ trong phần hướng dẫn đấu bài (`フェイズ` của một kế hoạch thì là "giai đoạn") | **pha** / **Reach** / **Trận Kịch bản - Thượng** |
+
+   * **Xét nghĩa của từng câu trước khi áp dụng bảng.** Bảng chỉ dùng khi từ mang đúng nghĩa ghi ở cột giữa. Cùng một chữ mà nghĩa khác, hoặc nhân vật đang chơi chữ, thì dịch theo nghĩa của câu đó. Không tìm và thay hàng loạt, không chọn cách dịch chỉ vì nó chiếm đa số. Ví dụ: `華園` là **Học viện Kasen**, nhưng Karakurenai đùa "華園てのは、処女の集まり" thì giữ **Hoa Viên**.
+   * **`ツキ` theo nghĩa trong câu:**
+
+| Nghĩa trong câu | Dấu hiệu | Cách dịch |
+|---|---|---|
+| Vận may, vận rủi | `ツキが逃げる`, `ツキに見放される`, `ツキがなかった`, `運のツキ` | **vận may**, **xui**, **tận số** |
+| Một vòng trong chuỗi thời gian lặp lại (có thứ tự, có bắt đầu và kết thúc) | `前のツキ`, `三度目のツキ`, `始まりのツキ`, `ツキを巡る`, `ツキをくり返す` | **tuần trăng** |
+| Định mệnh của một người, hoặc người gắn với định mệnh đó | `君のツキ`, `ツキを掴む`, `ツキを決める`, `君が僕のツキだ` | **vầng trăng** |
+| Một thế giới song song và đường đi của nó | `別のツキから来た`, `ツキの軌道` | **vầng trăng**, **quỹ đạo vầng trăng** |
+| Sức mạnh riêng của một người | `ツキの力` | **sức mạnh vầng trăng** |
+| Trăng trên trời, trăng tròn khuyết | `ツキが綺麗`, `ツキが満ちる`, `ツキの姫` | **trăng**, **Mặt Trăng** *(không viết "tuần trăng đã tròn")* |
+| Tên gọi cố định | `ツキの半身` / `ツキの瞳` | **Nửa Vầng Trăng** / **Nguyệt Đồng** |
+
+     Câu răn của ông Mikoto (`ツキは運。逃げたらツキも終わる`) chơi chữ giữa trăng và vận; các chỗ trích lại nguyên văn nên đọc giống nhau. `このツキ` có thể là vòng thời gian hoặc thế giới song song, phải đọc câu trước và sau mới biết.
 
    * Nếu dự án của người dùng đã có glossary/sheet riêng, ưu tiên đối chiếu theo glossary đã chốt và cảnh báo khi phát hiện lệch thuật ngữ.
 
