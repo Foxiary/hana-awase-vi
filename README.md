@@ -7,10 +7,12 @@ Kho lưu trữ quy chuẩn dịch thuật, skill dự án và tiến độ Việ
 * `.agents/skills/hana-awase-vi-translate/SKILL.md` — Skill dự án quy định bảng thuật ngữ chốt cứng, giọng văn theo từng loại cảnh, voice guide từng nhân vật, bảng xưng hô không dùng "hoặc" và quy tắc dấu câu (bao gồm xử lý dấu `——` theo bản tiếng Anh và giữ nhịp thơ cho các câu đề từ/waka). Khi mở repo này làm thư mục làm việc trong Velox, skill sẽ tự động nạp và có thể chỉnh sửa trực tiếp ngay trong repo.
 * `tools/` — Công cụ tách chữ, ghi bản dịch vào game và build bản mod tiếng Việt cho cả bốn tập. Xem [tools/README.md](tools/README.md).
 * `docs/hana-awase-translation-note.md` — Tài liệu ghi chú tổng hợp về thế giới quan 4 phần (*Mizuchi-hen*, *Himeutsugi-hen*, *Karakurenai/Utsutsu-hen*, *Iroha-hen*), bảng thuật ngữ và quy chuẩn xưng hô.
-* `scripts/Hana Awase Vol 1 - Mizuchi (JP_EN).xlsx` — Bảng kịch bản Vol. 1 (*Mizuchi-hen*), **17.518 dòng**, 17.511 dòng đã có tiếng Việt. 7 dòng còn lại là ô hệ thống không có chữ.
-* `scripts/Hana Awase Vol 2 - Himeutsugi (JP_EN).xlsx` — Bảng kịch bản Vol. 2 (*Himeutsugi-hen*), **19.851 dòng**.
-* `scripts/Hana Awase Vol 3 - Karakurenai Utsutsu (JP_EN).xlsx` — Bảng kịch bản Vol. 3 (*Karakurenai/Utsutsu-hen*), **24.278 dòng** (nguồn dịch chính: tiếng Nhật, đối chiếu Trung/Anh).
-* `scripts/Hana Awase Vol 4 - Iroha (JP_EN).xlsx` — Bảng kịch bản Vol. 4 (*Iroha-hen*), **16.079 dòng**.
+* `scripts/Hana Awase Vol 1 - Mizuchi (JP_EN).xlsx` — Bảng kịch bản Vol. 1 (*Mizuchi-hen*), **16.895 dòng**, 16.888 dòng đã có tiếng Việt. 7 dòng còn lại là ô hệ thống không có chữ.
+* `scripts/Hana Awase Vol 2 - Himeutsugi (JP_EN).xlsx` — Bảng kịch bản Vol. 2 (*Himeutsugi-hen*), **19.218 dòng**.
+* `scripts/Hana Awase Vol 3 - Karakurenai Utsutsu (JP_EN).xlsx` — Bảng kịch bản Vol. 3 (*Karakurenai/Utsutsu-hen*), **23.800 dòng** (nguồn dịch chính: tiếng Nhật, đối chiếu Trung/Anh).
+* `scripts/Hana Awase Vol 4 - Iroha (JP_EN).xlsx` — Bảng kịch bản Vol. 4 (*Iroha-hen*), **15.428 dòng**.
+
+Tab `Bonus SS` của mỗi bảng chỉ giữ special story của tập đó: Vol. 1 Mizuchi (ID `492`–`663`), Vol. 2 Himeutsugi (`27`–`188`), Vol. 3 Karakurenai (`333`–`491`) và Utsutsu (`664`–`821`), Vol. 4 Iroha (`189`–`332`).
 
 ## Tải bản mod (cả bốn tập)
 
@@ -23,11 +25,8 @@ Cả bốn là bản thử, chưa thử trên máy Switch thật. Vol. 1 và Vol
 | Phạm vi | Nội dung | Trạng thái |
 |---|---|---|
 | ID `0` – `26` | Menu tuyến truyện, câu đề từ Vọng Nguyệt & dòng hệ thống | Hoàn thành (27/27 dòng) |
-| ID `27` – `188` | Truyện ngắn Himeutsugi — *“Vượt đại dương, đôi ta nối nhịp sao hè”* | Hoàn thành (162/162 dòng) |
-| ID `189` – `332` | Truyện ngắn Iroha — *“Đôi ta cùng khoác sắc hoa không hương”* | Hoàn thành (144/144 dòng) |
 | ID `333` – `491` | Truyện ngắn Karakurenai — *“Vút bay giữa sắc lá thu nhuộm tình vĩnh cửu”* | Hoàn thành (159/159 dòng) |
-| ID `492` – `663` | Truyện ngắn Mizuchi — *“Làn gió hoa nghỉ chân, cơn gió tình ôm lấy nhau”* | Hoàn thành (172/172 dòng) |
 | ID `664` – `821` | Truyện ngắn Utsutsu — *“Đầu con đường mộng, hơi thở giữa đêm không trăng”* | Hoàn thành (158/158 dòng) |
 | ID `822` – `24277` | Toàn bộ kịch bản chính, tuyến nhân vật & UI cuối | Hoàn thành (23.456/23.456 dòng) |
 
-**Tổng tiến độ Vol. 3:** `24.278 / 24.278` dòng (**100%** — đã kiểm tra tự động: 0 dòng trống, 0 lỗi dấu `——`, 0 ký tự Nhật/Trung sót, 0 lỗi mã markup).
+**Tổng tiến độ Vol. 3:** `23.800 / 23.800` dòng (**100%** — đã kiểm tra tự động: 0 dòng trống, 0 lỗi dấu `——`, 0 ký tự Nhật/Trung sót, 0 lỗi mã markup).

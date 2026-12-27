@@ -8,6 +8,9 @@ hidden tabs are skipped) or one or more .csv files. Rows are matched to lines by
 of tabs and files does not matter, but every line must be there exactly once. Rows whose ID is
 not a number are not game lines (the "Poems" tab, whose text is pictures) and are left out.
 
+The one exception is the special stories: a volume's sheet keeps only its own (Vol. 3 keeps two),
+and the lines of the others stay English. A story is either there in full or left out in full.
+
 The other three languages are copied byte for byte. In the game, pick the "Tiếng Việt" button
 (vi_buttons.py and vi_exe.py make the third language button that).
 """
@@ -20,6 +23,9 @@ from scripttext import LANGS, parse, replace_language
 
 SLOT = 'cht'
 COLUMNS = ('ID', 'English', 'Tiếng Việt')
+# first and last line of the special stories of Himeutsugi, Iroha, Karakurenai, Mizuchi and Utsutsu;
+# every game holds all five, its EXTRA > Special Story only has the ones of its own volume
+SPECIAL_STORIES = ((27, 188), (189, 332), (333, 491), (492, 663), (664, 821))
 
 
 def cell(v):
@@ -73,13 +79,28 @@ def read_rows(paths):
     return out
 
 
+def left_out_stories(rows):
+    """-> the IDs of the special stories the export has no line of."""
+    out = [set(range(a, z + 1)) for a, z in SPECIAL_STORIES]
+    out = [story for story in out if not story & rows.keys()]
+    assert len(out) < len(SPECIAL_STORIES), 'no special story in the export'
+    return set().union(*out)
+
+
 def vi_lines(paths, en_lines):
     rows = read_rows(paths)
-    missing = [i for i in range(len(en_lines)) if i not in rows]
+    left_out = left_out_stories(rows)
+    missing = [i for i in range(len(en_lines)) if i not in rows and i not in left_out]
     assert not missing, ('lines missing from the export', len(missing), missing[:10])
-    assert len(rows) == len(en_lines), ('unknown IDs', sorted(set(rows) - set(range(len(en_lines))))[:10])
+    unknown = sorted(set(rows) - set(range(len(en_lines))))
+    assert not unknown, ('unknown IDs', unknown[:10])
+    if left_out:
+        print('%d lines of other volumes\' special stories stay English' % len(left_out))
     out = []
     for i in range(len(en_lines)):
+        if i in left_out:
+            out.append(en_lines[i])
+            continue
         en, vi, name = rows[i]
         assert en.replace('\r\n', '\n') == en_lines[i], ('English differs, wrong export?', i, name)
         s = unicodedata.normalize('NFC', vi.replace('\r\n', '\n'))

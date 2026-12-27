@@ -38,7 +38,7 @@ python vi_buttons.py dump\romfs mod\romfs preview
 python vi_exe.py dump\exefs\main mod\exefs\main mod\romfs\vn_font.ttf
 ```
 
-`sheet.xlsx` là cả bảng dịch tải về (trong Google Sheets: Tệp > Tải xuống > Microsoft Excel). Bảng chia tab theo route; script đọc mọi tab đang hiện có các cột `ID`, `English`, `Tiếng Việt`, bỏ qua tab ẩn, và ghép theo `ID` nên thứ tự tab không quan trọng. Mỗi dòng phải có đúng một lần. Hàng có `ID` không phải số (tab `Poems`, chữ lấy từ ảnh) được bỏ qua. Cũng nhận một hoặc nhiều file CSV. Ô tiếng Việt để trống thì game hiện câu tiếng Anh.
+`sheet.xlsx` là cả bảng dịch tải về (trong Google Sheets: Tệp > Tải xuống > Microsoft Excel). Bảng chia tab theo route; script đọc mọi tab đang hiện có các cột `ID`, `English`, `Tiếng Việt`, bỏ qua tab ẩn, và ghép theo `ID` nên thứ tự tab không quan trọng. Mỗi dòng phải có đúng một lần; riêng tab `Bonus SS` chỉ giữ special story của tập đó (Vol. 3 giữ hai: Karakurenai và Utsutsu), dòng của các truyện còn lại hiện tiếng Anh. Hàng có `ID` không phải số (tab `Poems`, chữ lấy từ ảnh) được bỏ qua. Cũng nhận một hoặc nhiều file CSV. Ô tiếng Việt để trống thì game hiện câu tiếng Anh.
 
 `vi_exe.py` chỉ nhận đúng file `main` của bản v0 của bốn tập trên (kiểm bằng build ID).
 
