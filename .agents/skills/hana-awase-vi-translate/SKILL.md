@@ -28,16 +28,30 @@ Dịch, hiệu đính và kiểm tra nhất quán kịch bản, lời thoại, l
 | **Kaei** | Người mang năng lực khai triển sức mạnh hoa (đa phần là nam) | **Kaei** *(giữ nguyên; chú thích lần đầu nếu cần)* |
 | **Five Brights (5L)** | 5 Kaei mạnh nhất học viện (Iroha, Mizuchi, Himeutsugi, Karakurenai, Utsutsu) | **Ngũ Quang** |
 | **Minamo** | Nữ cộng sự cung cấp "nước thanh khiết" cho Kaei; mỗi Minamo chỉ phụng sự 1 Kaei | **Minamo** *(giữ nguyên)* |
-| **Senki** | Minamo huyền thoại cực hiếm, gắn với truyền thuyết nữ thần mặt trăng & Mikado | **Senki** *(giữ nguyên)* |
+| **Senki** | Minamo huyền thoại cực hiếm, gắn với truyền thuyết nữ thần mặt trăng & Thiên Hoàng | **Senki** *(giữ nguyên)* |
 | **Mochizuki / Gengetsu** | Đôi mắt có hai vầng trăng tròn (*Mochizuki*) / trăng khuyết một mắt (*Gengetsu*) | **Vọng Nguyệt** / **Huyền Nguyệt** |
 | **Onifuda** | Lá bài định mệnh chọn ra Senki kế tiếp | **Quỷ Bài** |
 | **Utsurohi** | Thực thể tà uế cần thanh tẩy qua Hana Awase | **Utsurohi** *(giữ nguyên danh từ riêng; mô tả tính chất là *tà uế*)* |
-| **Inorigo / Inoko** | Đứa trẻ hiến tế/cầu nguyện của nhà Ushi (gắn với cái chết) / bản thể song song từ thế giới khác | **Inorigo** và **Inoko** *(giữ nguyên, phân biệt tuyệt đối hai từ này)* |
-| **Mikado / Goto (Soutou)** | Thế lực tối cao (Thiên Hoàng) / tổ chức tội phạm đối địch dùng Utsurohi | **Mikado** và **Goto** *(giữ nguyên)* |
-| **Moons / Turning the moon** | Các dòng thời gian lặp lại / hành động xoay vòng lặp | **tuần trăng** / **xoay chuyển tuần trăng** |
-| **Cage of Fate / Faults** | Vòng lặp giam giữ số phận / sai lệch sinh ra khi phá luật vòng lặp | **Lồng Số Phận** / **Vết Nứt** |
-| **Waking World / Eternal World** | Hai cõi song song trong cốt truyện | **Cõi Thực** / **Cõi Vĩnh Hằng** |
+| **Inorigo** (`祈り子`) / `亥の子` | Đứa trẻ hiến tế/cầu nguyện của nhà Ushi (gắn với cái chết) / người từ thế giới khác lạc tới qua "hướng Hợi" | **Inorigo** *(giữ nguyên)* / **Hợi Chi Tử** *(bài hát: **Hợi Chi Tử ca**)*; phân biệt tuyệt đối hai từ này |
+| **Mikado** (`帝`) | Thế lực tối cao | **Thiên Hoàng** *(gọi trực tiếp: **Bệ hạ**)* |
+| **Goto** (`五斗` / `五斗街`) | Tổ chức tội phạm đối địch dùng Utsurohi / khu phố của chúng | **Gotou** / **phố Gotou** |
+| **Moon** (`ツキ`) | Dòng thời gian lặp lại; cũng có nghĩa là vận may | `ツキの半身` = **Nửa Vầng Trăng**; nghĩa vận may = **vận may**. Nghĩa vòng lặp **chưa chốt**: Tập 3 phần lớn là **tuần trăng**, Tập 4 toàn bộ là **vầng trăng**, Tập 1 và 2 phần lớn là **vầng trăng**. Khi sửa tập nào thì theo cách chiếm đa số của tập đó. |
+| **Cage of Fate / Faults** (`運命の籠` / `ひずみ`) | Vòng lặp giam giữ số phận / sai lệch sinh ra khi phá luật vòng lặp | **Lồng Số Phận** / **Vết Nứt** |
+| **Waking World / Eternal World** (`現世` / `常世`) | Hai cõi song song trong cốt truyện | **Cõi Thực** / **Cõi Vĩnh Hằng** |
 | **5 Đội của Ngũ Quang** | Địa Tiên, Team Crane, Team Moonlight, Team Cherry Blossom, Team Phoenix | **Đội Địa Tiên**, **Đội Hạc**, **Đội Nguyệt Quang**, **Đội Hoa Anh Đào**, **Đội Phượng Hoàng** |
+| `月の瞳` | Đôi mắt hiếm có của Iroha, nhìn vào là bị mê hoặc | **Nguyệt Đồng** |
+| `仇花` | Kẻ rời bỏ con đường hoa chân chính để làm điều ác, hết nước thì héo tàn | **Độc Hoa** |
+| `使い手` / `パートナー` | Người đấu bài / người bắt cặp | **bài thủ** / **partner** |
+| `華札` / `花札` | Lá bài dùng trong Hana Awase / bài hanafuda thông thường ngoài đời | **bài Hoa** / **hanafuda** *(viết thường)* |
+| `巫女` / `器` | Người phụng sự thần / thân xác chứa linh hồn | **vu nữ** / **vật chứa** *(chỉ khi `器` mang nghĩa này)* |
+| `誘い水` | "Nước" tỏa mùi hương ngọt mê hoặc đàn ông, phát ra từ Mikoto | **Dụ Thủy** |
+| `穢れ` / `浄化` | Thứ ô nhiễm do Utsurohi, tội lỗi / việc tẩy sạch nó | **tà uế** *(tính từ: **ô uế**)* / **thanh tẩy** *(không dùng "tịnh hóa")* |
+| `咎` / `カラクリ咎` | Tội lỗi / món đồ Onosada phát minh, biến được chuyện đã xảy ra thành mộng | **tội** / **Karakuri Tội** |
+| `理事長` | Kintokihana và Awahana | **Chủ tịch** *(viết hoa)* |
+| `全国大会` / `高校` / `孤児院` | — | **giải toàn quốc** / **trường cấp ba** / **cô nhi viện** |
+| `刑事` / `メイド長` | — | **thanh tra** / **Hầu gái trưởng** |
+| `泉さん` / `ミヤマカラス` | Tên người / tên loài bướm | **Minamoto** / **bướm Miyamakarasu** |
+| `フェイズ` / `リーチ` / `シナリオバトル－前編` | Từ trong phần hướng dẫn đấu bài | **pha** / **Reach** / **Trận Kịch bản - Thượng** |
 
    * Nếu dự án của người dùng đã có glossary/sheet riêng, ưu tiên đối chiếu theo glossary đã chốt và cảnh báo khi phát hiện lệch thuật ngữ.
 
@@ -57,7 +71,7 @@ Dịch, hiệu đính và kiểm tra nhất quán kịch bản, lời thoại, l
      * *Mặt tối (Mizuchi 2.0):* Chuyển gắt sang trầm nặng, áp bức, chiếm hữu, đầy dục tính. Giữ sắc nét độ tương phản giữa hai mặt.
    * **Himeutsugi** (*Hoàng tử dịu dàng × Ám ảnh nhục cảm*): Ngọt ngào, ân cần, sang trọng, chiều chuộng. Khi lộ mặt tối chiếm hữu/dụ dỗ (Utsugi), **vẫn giữ vỏ bọc mềm mỏng, thì thầm, bám riết và rợn người** — tuyệt đối không dịch cục súc như Karakurenai.
    * **Karakurenai** (*Ore-sama ngông cuồng × Trọng nghĩa ngầm*): Ngạo mạn, cộc lốc, tự đại, sỗ sàng/thô lỗ và coi thường phụ nữ ở giai đoạn đầu. Khi chân thành bảo vệ Mikoto, câu chữ vẫn **gãy gọn, thẳng thắn, không hoa mỹ sến súa**.
-   * **Utsutsu / Ime** (*U buồn, tách biệt × Tận tụy tuyệt đối*): Nhẹ, chậm, mong manh, câu ngắn, mang chất thơ buồn và độ "lạc nhịp" tách khỏi thế tục (hiểu lời Mikoto theo nghĩa đen). **Giữ nguyên cách gọi "Miko"**. Khi tuyệt vọng/cuồng loạn vẫn toát lên nỗi cô độc và khát khao được ở bên cô thay vì sự hung hãn chợ búa.
+   * **Utsutsu / Ime** (*U buồn, tách biệt × Tận tụy tuyệt đối*): Nhẹ, chậm, mong manh, câu ngắn, mang chất thơ buồn và độ "lạc nhịp" tách khỏi thế tục (hiểu lời Mikoto theo nghĩa đen). **Utsutsu luôn gọi Mikoto là "Miko"**; Ime gọi là "cậu". Khi tuyệt vọng/cuồng loạn vẫn toát lên nỗi cô độc và khát khao được ở bên cô thay vì sự hung hãn chợ búa.
    * **Iroha** (*Thanh tao vô cảm × Bi kịch bị phong ấn cảm xúc*): Cực kỳ tiết chế, gọn, phẳng, ít thán từ, lạnh lẽo đến vô tình ở giai đoạn đầu (như búp bê/cỗ máy). Chỉ khi cảm xúc rạn nứt mới để nhịp câu mềm dần và hơi run rẩy.
    * **Nhân vật phụ:**
      * *Momotose:* Ấm áp, tinh tế, thân thiết, có duyên pha trò, thẳng thắn khi chấn chỉnh các nam chính.
@@ -65,33 +79,46 @@ Dịch, hiệu đính và kiểm tra nhất quán kịch bản, lời thoại, l
      * *Onosada Kuro vs Izuru / Hiệu trưởng (Awahana, Kintokihana):* Phân tách rõ nét hài bựa/biến thái của Onosada với giọng trầm tĩnh, bí ẩn, thâm sâu của các nhân vật nắm giữ bí mật vòng lặp.
 
 5. **Áp dụng bảng xưng hô tiếng Việt chốt cứng (không dùng "hoặc")**
+   * **Nguồn đầy đủ:** tab **"Xưng hô"** trong file `scripts/` của từng tập (khoảng 200 cặp mỗi tập, có câu ví dụ và số dòng). Phần dưới là bản tóm tắt; chỗ nào lệch thì theo tab "Xưng hô".
+   * **Đã đổi cách xưng hô thì không quay lại cách cũ** trong cùng một tuyến (ví dụ Iroha đã gọi "em" thì không gọi lại "cô"), trừ cảnh hồi tưởng.
    * **Thứ bậc khối lớp:** Năm 3 = Iroha, Karakurenai, Utsutsu, Momotose; Năm 2 = Mizuchi, Himeutsugi; Năm 1 = Mikoto, Ime.
+   * **Hậu tố và chức danh:**
+     * `〜くん`, `〜ちゃん`, `〜殿`: chỉ gọi tên, không để lại -kun, -chan, -dono. Giữ biệt danh *Ka-kun*, *Jah-chan*, *Irohan* và tên *Karakuri-kun*.
+     * `〜さん`: **anh/chị + tên**; với thầy cô là **thầy/cô**.
+     * `〜様`: **ngài + tên**. Ngoại lệ: `百歳様` = **tiểu thư Momotose** (riêng Thiên Hoàng ở Cõi Vĩnh Hằng, Tập 4 = **ngài Momotose**).
+     * `先輩`: **tiền bối + tên**, dùng cho mọi nhân vật, không đổi thành anh/chị.
+     * Ông của Mizuchi (Kuzuryuu, `お祖父様`) và ông của Mikoto (Sanuki): **ông ngoại**.
+   * **Suy nghĩ, lời dẫn của Mikoto:** xưng **mình**; dùng **em** khi câu nghĩ nói thẳng với một người.
    * **Giữa Mikoto và 5 Ngũ Quang:**
 
 | Nhân vật | Chiều Mikoto → Nhân vật | Chiều Nhân vật → Mikoto | Ghi chú bắt buộc |
 |---|---|---|---|
-| **Mizuchi** *(Năm 2)* | **em – anh Mizuchi** *(gọi tắt: anh)* | Giai đoạn kỷ luật: **tôi – em** *(gọi `御婦人` là **tiểu thư**)*<br>Khi mở lòng / Mizuchi 2.0: **anh – em** | Bước chuyển từ *tôi* sang *anh* đánh dấu lúc hàng rào phòng bị sụp đổ. |
-| **Himeutsugi** *(Năm 2)* | **em – anh Himeutsugi** *(phần 3 gọi `姫先輩`: **tiền bối Hime**)* | Xuyên suốt cả mặt sáng lẫn mặt tối Utsugi: **anh – em** *(khi nũng/chiếm hữu gọi: **công chúa của anh**)* | Tuyệt đối giữ *anh – em* ngọt ngào ngay cả khi bung mặt tối yandere. |
-| **Karakurenai** *(Năm 3)* | **em – anh Karakurenai** *(khi phản bác/giận dữ cực điểm: **tôi – anh**)* | Giai đoạn đầu: **ta – cô** *(tự xưng `紅様` là **Kurenai đại nhân**)*<br>Khi thật lòng ở tuyến riêng: **anh – em** | Khi chuyển sang *anh – em* vẫn giữ khẩu khí ngang tàng, cộc lốc, không sến. |
-| **Utsutsu** *(Năm 3)* | **em – anh Utsutsu** *(giữ nét lễ phép kể cả khi thân mật)* | Xuyên suốt: **anh – Miko** *(đan xen **em** ở câu ngắn thân mật, ưu tiên giữ tên **Miko**)* | Khớp bản gốc xưng *ore* + gọi *Miko*; tuyệt đối không bỏ tên gọi *Miko*. |
-| **Iroha** *(Năm 3)* | **em – anh Iroha** | Giai đoạn vô cảm: **tôi – cô**<br>Khi cảm xúc rạn nứt / cao trào *Iroha-hen*: **tôi – em** | Không dùng *anh – em* ngọt ngào; giữ *tôi – em* để bảo toàn sự tĩnh lặng và dồn nén. |
+| **Mizuchi** *(Năm 2)* | **em – anh Mizuchi** *(`先輩`: **tiền bối Mizuchi**)* | Giai đoạn kỷ luật và các tuyến khác: **tôi – em** *(gọi `御婦人` là **tiểu thư**)*<br>Khi mở lòng ở tuyến Mizuchi: **anh – em** | Bước chuyển từ *tôi* sang *anh* đánh dấu lúc hàng rào phòng bị sụp đổ. Tập 4 luôn là *tôi – em*. |
+| **Himeutsugi** *(Năm 2)* | **em – anh Himeutsugi** *(`先輩`: **tiền bối Himeutsugi**)* | Xuyên suốt cả mặt sáng lẫn mặt tối Utsugi: **anh – em** *(khi nũng/chiếm hữu gọi: **công chúa của anh**)* | Tuyệt đối giữ *anh – em* ngọt ngào ngay cả khi bung mặt tối yandere. Tên gọi tắt **tiền bối Hime** (`姫先輩`) là của Ai và Shou. |
+| **Karakurenai** *(Năm 3)* | **em – anh Karakurenai** *(khi chống đối, và lúc đầu Tập 3, 4: **tôi – anh**)* | Giai đoạn đầu và các tuyến khác: **ta – cô** *(tự xưng `紅様` là **Kurenai đại nhân**)*<br>Khi thật lòng ở tuyến riêng (Tập 1–3): **anh – em** | Khi chuyển sang *anh – em* vẫn giữ khẩu khí ngang tàng, cộc lốc, không sến. Tập 4 giữ *ta – cô* tới hết. |
+| **Utsutsu** *(Năm 3)* | **em – anh Utsutsu** *(giữ nét lễ phép kể cả khi thân mật)* | Xuyên suốt: **anh – Miko** *(đan xen **em** ở câu ngắn thân mật, ưu tiên giữ tên **Miko**)* | Tuyệt đối không bỏ tên gọi *Miko*. Lúc mới gặp ở Tập 3 xưng *tôi*; Tập 4 có nhiều câu xưng *tôi*. |
+| **Iroha** *(Năm 3)* | **em – anh Iroha** | Giai đoạn vô cảm: **tôi – cô**<br>Khi cảm xúc rạn nứt / tuyến Iroha: **tôi – em**<br>Câu tiếng Nhật xưng `僕`: **tớ – cậu** | Không dùng *anh – em* ngọt ngào, trừ lúc đóng vai hôn phu trước bố mẹ Mikoto (Tập 4). |
 
    * **Giữa các Ngũ Quang với nhau:**
      * *Mizuchi ↔ Himeutsugi:* **tôi – cậu** (Mizuchi gọi *Hime* / *Himeutsugi*; Hime gọi *Mizuchi*).
      * *Mizuchi → Iroha:* **tôi – ngài Iroha**.
-     * *Himeutsugi → Karakurenai:* **em – tiền bối Karakurenai** (`唐紅先輩`).
-     * *Himeutsugi → Iroha / Utsutsu:* **em – anh Iroha / anh Utsutsu**.
-     * *Karakurenai → 4 Ngũ Quang còn lại:* Giao tiếp/cà khịa dùng **ta – ngươi** (gọi thẳng tên); cãi vã gắt/đánh nhau dùng **tao – mày**.
-     * *Iroha → 4 Ngũ Quang còn lại & Ime:* **tôi – cậu** (phẳng, gọi thẳng tên).
-     * *Utsutsu → người khác (ngoài Mikoto):* **tôi – cậu** (thờ ơ); với kẻ thù cản đường dùng **tao – mày** hoặc câu cụt không chủ ngữ.
+     * *Mizuchi → Karakurenai:* gọi **tiền bối Karakurenai**; khi đánh nhau dùng **ta – ngươi**.
+     * *Himeutsugi → Karakurenai / Iroha:* **em – anh**, gọi tên là **tiền bối Karakurenai / tiền bối Iroha**.
+     * *Karakurenai → dàn nhân vật Kasen* (Ngũ Quang, Momotose, Kagami, Ime, Onosada): **ta – ngươi**, kể cả khi cãi nhau. **tao – mày** chỉ dùng với người lạ, kẻ địch và kẻ giả mạo.
+     * *Iroha → 4 Ngũ Quang còn lại & Ime:* **tôi – cậu** (phẳng, gọi thẳng tên); với kẻ địch dùng **ta – ngươi**.
+     * *Utsutsu → Iroha:* **tôi – cậu**; *Utsutsu → Karakurenai:* **ta – ngươi**.
    * **Nhân vật phụ đặc trưng:**
-     * *Mikoto → Momotose / Ime / Matsurika:* Momotose = **em – chị Momotose**; Ime = **mình – cậu**; Matsurika = **tôi – cô**.
-     * *Momotose → Mikoto:* **chị – em**, giữ nguyên biệt danh tiếng Anh đổi theo volume: **Muse** (*Mizuchi-hen*), **Angel** (*Himeutsugi-hen*), **Dear** (*Karakurenai/Utsutsu-hen*).
-     * *Momotose ↔ Iroha:* **tôi – cậu** (gọi thẳng tên, ngang hàng).
-     * *Ime → Iroha / các đàn anh khác:* **em – ngài Iroha** (`いろは様`); các anh khác = **em – anh [tên]**.
-     * *Matsurika:* Tự xưng ngôi thứ ba là **Marika**; gọi Momotose là **Momo-chama**; gọi Himeutsugi là **anh Hime**; gọi Mikoto là **cô** (lúc cuồng loạn chuyển sang **mày**).
+     * *Mikoto → Momotose / Matsurika / Kagami:* **em – chị + tên** (Tập 3 gọi *anh Kagami* cho tới khi biết Kagami là nữ).
+     * *Mikoto ↔ Ime:* **mình – cậu** (đầu Tập 4: Mikoto **em – anh Ime**, Ime **tôi – cô**).
+     * *Mikoto ↔ thầy Onosada:* **em – thầy** / **thầy – em** (Tập 4 Onosada không phải giáo viên: **em – anh Onosada** / **tôi – cô**).
+     * *Mikoto ↔ hai Chủ tịch:* **em – ngài** / **ta – ngươi**.
+     * *Momotose → Mikoto:* **tôi – em** (không dùng *chị – em*), giữ nguyên biệt danh đổi theo tập: **Muse** (Tập 1), **Angel** (Tập 2), **Dear** (Tập 3), **Tifa** (Tập 4).
+     * *Momotose ↔ Iroha:* **tôi – cậu** (gọi thẳng tên, ngang hàng). Riêng Tập 4, Iroha gọi Momotose ở Cõi Thực là **cô**, gọi Thiên Hoàng ở Cõi Vĩnh Hằng là **ngài / Bệ hạ**.
+     * *Nhắc tới Momotose ở ngôi thứ ba:* **ngài ấy**; riêng Iroha dùng **cô ấy**, Mikoto dùng **chị ấy**.
+     * *Ime → Iroha / Karakurenai:* **em – ngài + tên**.
+     * *Matsurika:* Tự xưng **Marika** (câu tiếng Nhật không có `マリカ` thì xưng *tôi*); gọi Mikoto là **cô**; gọi Momotose là **Momo-chama**; gọi Himeutsugi là **anh**, tên gọi là **Utsugi** (Tập 2, 3) và **Himeutsugi** (Tập 4).
      * *Aoi → Mizuchi:* **em – anh Mizuchi** (trang trọng, cổ điển).
-     * *Minamo → Kaei đội trưởng:* Đội Nguyệt Quang gọi **em – ngài Hime** (giữ *ngài Hime* để bảo toàn chơi chữ *Hime = công chúa*); Đội Địa Tiên gọi **em – ngài Iroha**; các đội còn lại gọi **em – anh [tên]**.
+     * *Minamo → Kaei đội trưởng:* **em – ngài + tên**; Đội Nguyệt Quang gọi **ngài Hime** (để bảo toàn chơi chữ *Hime = công chúa*).
 
 6. **Rà soát lỗi & quy tắc dấu câu trước khi giao bản dịch (tránh vết xe đổ bản tiếng Anh)**
    * **Dấu gạch dài đôi `——` (`――`) trong nguyên tác tiếng Nhật:** Không giữ nguyên `——`; luôn nhìn sang **bản tiếng Anh** để bắt chước đúng cách ngắt dấu (dùng gạch ngang đơn `—` khi ngắt lời đột ngột, dấu ba chấm `...` khi bỏ lửng, hoặc tách câu theo cách bản Anh xử lý).
@@ -100,4 +127,4 @@ Dịch, hiệu đính và kiểm tra nhất quán kịch bản, lời thoại, l
    * Hai quy tắc trên chỉ áp dụng cho **cột/bản tiếng Việt**; cột tiếng Nhật và tiếng Trung giữ nguyên.
    * Kiểm tra tính nhất quán với **quy tắc của thế giới và nguyên tắc nhân vật** — đặc biệt ở các cảnh ẩn dụ/ngụ ý tình dục (ví dụ: không dịch lệch thành OOC trái với quy tắc giữ sự "thuần khiết" cho Minamo của Karakurenai).
    * Đảm bảo **không "tẩy trắng" (sanitize)** lời thoại toxic, ích kỷ hay áp bức vốn có của nhân vật.
-   * Kiểm tra lại chính tả, dấu câu, thuật ngữ lore (không lẫn *Inorigo* và *Inoko*, không đổi tên các khái niệm vòng lặp giữa chừng) và độ mượt khi đọc thành tiếng.
+   * Kiểm tra lại chính tả, dấu câu, thuật ngữ lore (không lẫn *Inorigo* và *Hợi Chi Tử*, không đổi tên các khái niệm vòng lặp giữa chừng) và độ mượt khi đọc thành tiếng.
