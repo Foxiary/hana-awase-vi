@@ -38,7 +38,7 @@ Cốt truyện *Hana Awase* trải dài qua 4 phần với nhiều lớp vòng l
 | **Inorigo / Inoko** | Đứa trẻ hiến tế/cầu nguyện của nhà Ushi (gắn với cái chết) / bản thể song song từ thế giới khác | **Inorigo** và **Inoko** *(giữ nguyên, phân biệt tuyệt đối hai từ này)* |
 | **Mikado / Goto (Soutou)** | Thế lực tối cao (Thiên Hoàng) / tổ chức tội phạm đối địch dùng Utsurohi | **Mikado** và **Goto** *(giữ nguyên)* |
 | **Moons / Turning the moon** | Các dòng thời gian lặp lại / hành động xoay vòng lặp | **tuần trăng** / **xoay chuyển tuần trăng** |
-| **Cage of Fate / Faults** | Vòng lặp giam giữ số phận / sai lệch sinh ra khi phá luật vòng lặp | **Lồng Số Phận** / **Vết Nứt** |
+| **Cage of Fate / Faults** | Vòng lặp giam giữ số phận / sai lệch sinh ra khi phá luật vòng lặp | **Lồng Vận Mệnh** / **Vết Nứt** |
 | **Waking World / Eternal World** | Hai cõi song song trong cốt truyện | **Cõi Thực** / **Cõi Vĩnh Hằng** |
 | **5 Đội của Ngũ Quang** | Địa Tiên, Team Crane, Team Moonlight, Team Cherry Blossom, Team Phoenix | **Đội Địa Tiên**, **Đội Hạc**, **Đội Nguyệt Quang**, **Đội Hoa Anh Đào**, **Đội Phượng Hoàng** |
 

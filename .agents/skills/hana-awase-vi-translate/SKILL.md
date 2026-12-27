@@ -36,7 +36,7 @@ Dịch, hiệu đính và kiểm tra nhất quán kịch bản, lời thoại, l
 | **Mikado** (`帝`) | Thế lực tối cao | **Thiên Hoàng** *(gọi trực tiếp: **Bệ hạ**)* |
 | **Goto** (`五斗` / `五斗街`) | Tổ chức tội phạm đối địch dùng Utsurohi / khu phố của chúng | **Gotou** / **phố Gotou** |
 | **Moon** (`ツキ`) | Một từ mang nhiều nghĩa: trăng, vận may, một vòng thời gian, định mệnh của một người | **Dịch theo nghĩa từng câu**, xem bảng `ツキ` bên dưới |
-| **Cage of Fate / Faults** (`運命の籠` / `ひずみ`) | Vòng lặp giam giữ số phận / sai lệch sinh ra khi phá luật vòng lặp | **Lồng Số Phận** / **Vết Nứt** |
+| **Cage of Fate / Faults** (`運命の籠` / `ひずみ`) | Vòng lặp giam giữ số phận / sai lệch sinh ra khi phá luật vòng lặp | **Lồng Vận Mệnh** / **Vết Nứt** |
 | **Waking World / Eternal World** (`現世` / `常世`) | Hai cõi song song trong cốt truyện | **Cõi Thực** / **Cõi Vĩnh Hằng** |
 | **5 Đội của Ngũ Quang** | Địa Tiên, Team Crane, Team Moonlight, Team Cherry Blossom, Team Phoenix | **Đội Địa Tiên**, **Đội Hạc**, **Đội Nguyệt Quang**, **Đội Hoa Anh Đào**, **Đội Phượng Hoàng** |
 | `月の瞳` / `ツキの瞳` | Đôi mắt mang vầng trăng, hiếm có (Iroha, Mikoto...); có ở cả hai mắt thì gọi là Vọng Nguyệt | **Nguyệt Đồng** |
