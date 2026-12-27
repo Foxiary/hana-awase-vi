@@ -14,7 +14,7 @@ Kho lưu trữ quy chuẩn dịch thuật, skill dự án và tiến độ Việ
 
 ## Tải bản mod (cả bốn tập)
 
-Bản thử đóng gói sẵn nằm ở trang [Releases](https://github.com/Foxiary/hana-awase-vi/releases), mỗi tập một file zip. Cách cài ghi trong `README_CAI_DAT.txt` bên trong file zip.
+Bản thử đóng gói sẵn nằm ở trang [Releases](https://github.com/Foxiary/hana-awase-vi/releases), mỗi tập một file zip. Cách cài ghi trong `README_CAI_DAT.txt` bên trong file zip. Zip kèm mod tự thắng trận đánh bài, bật/tắt ở **Config → OPTION → Auto-win Battles**.
 
 Cả bốn là bản thử, chưa thử trên máy Switch thật. Vol. 1 và Vol. 4 chưa mở trong game.
 

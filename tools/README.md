@@ -62,14 +62,14 @@ python battle_mod.py dump mod\MaxStats --max-stats
 ```
 
 - `--skip-battle`: trận vẫn mở, nhưng dựng xong bàn bài là tính thắng luôn, không phải đánh lá nào. Sau đó là phần có sẵn của game: màn thắng, điểm thưởng, thứ hạng, phần mở khoá sau trận, màn chia điểm vào chỉ số. Áp dụng cho cả trận trong cốt truyện lẫn phòng xếp hạng (Hana Utsushi Ranking). Kết quả là file `exefs\<build ID>.ips`.
-- Bật/tắt ngay trong game (Vol. 2): **Config → OPTION → Auto-win Battles**, dòng nằm dưới bảng phím. Mặc định là ON; đổi xong có tác dụng từ trận kế tiếp. Lựa chọn lưu cùng phần cài đặt của game, ở một ô game không dùng; nút "Return to Default Settings" đưa về ON. Tên dòng được ghép từ chữ trong các hình có sẵn của game nên cùng kiểu với các dòng khác; khi game để tiếng Nhật hoặc tiếng Trung, các hình đó không được nạp nên tên dòng vẽ bằng font thường. Volume chưa có địa chỉ trong `SWITCHES` thì luôn tự thắng, không có công tắc.
+- Bật/tắt ngay trong game (cả bốn tập): **Config → OPTION → Auto-win Battles**, dòng nằm dưới bảng phím. Mặc định là ON; đổi xong có tác dụng từ trận kế tiếp. Lựa chọn lưu cùng phần cài đặt của game, ở một ô game không dùng; nút "Return to Default Settings" đưa về ON. Tên dòng được ghép từ chữ trong các hình có sẵn của game nên cùng kiểu với các dòng khác; khi game để tiếng Nhật hoặc tiếng Trung, các hình đó không được nạp nên tên dòng vẽ bằng font thường. Bản game chưa có địa chỉ trong `SWITCHES` thì luôn tự thắng, không có công tắc.
 - `--max-stats`: vẫn đánh bài, nhưng sáu chỉ số lên mức tối đa ngay trước mỗi trận trong cốt truyện. Kết quả là file `romfs\allscr.mrg`. Chỉ số được lưu vào save, gỡ mod không trả lại như cũ.
 - Dùng cả hai cờ cùng lúc được.
 - Ở route Mizuchi (Vol. 2) có trận số 33 mà thắng hay thua đều ra bad end, mỗi bên một kết cục. Muốn xem kết cục khi thua thì chuyển Auto-win Battles sang OFF trước trận đó.
 
 Cài như bản tiếng Việt, mỗi mod một thư mục, ví dụ `...\<title id>\SkipBattle\`. Trên Switch thật, file `.ips` để ở `atmosphere\exefs_patches\SkipBattle\`.
 
-Trạng thái: bản cho Vol. 2 (Himeutsugi) đã tự thắng được trong game trên Astris, cài cùng bản tiếng Việt; công tắc trong Config mới chạy trên mô phỏng, chưa thử trong game; `--max-stats` chưa thử trong game. Vol. 3 chưa thử; nếu file game khác dạng, công cụ báo lỗi và không ghi file.
+Trạng thái: bản cho Vol. 2 (Himeutsugi) đã tự thắng được trong game trên Astris, cài cùng bản tiếng Việt. Vol. 1, 3, 4 mới chạy trên mô phỏng (trận bài và công tắc trong Config cho kết quả giống Vol. 2), chưa thử trong game. `--max-stats` chưa thử trong game.
 
 ## Các file
 

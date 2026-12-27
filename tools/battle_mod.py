@@ -13,8 +13,8 @@ another volume may work too; the tool stops with an error when it does not find 
     unlocks, the screen that spends the points on stats, the scenes after the battle. This covers the story battles and
     the ranking room. An .ips is applied on top of whatever exefs/main is in use, so it works together
     with the one made by vi_exe.py.
-    On Vol. 2 it can be turned off in the game: Config > OPTION gets a row "Auto-win Battles" (SWITCHES).
-    It is on until turned off there. On a volume without an entry in SWITCHES it is always on.
+    On all four volumes it can be turned off in the game: Config > OPTION gets a row "Auto-win Battles"
+    (SWITCHES). It is on until turned off there. On a build without an entry in SWITCHES it is always on.
 
 --max-stats    -> romfs/allscr.mrg
     Sets the EXP of the six stats to the cap just before each story battle. The code goes into __WAZA_OPEN,
@@ -144,6 +144,67 @@ SWITCHES = {
             (0x036184, 0x94027F2B, 'bl', 'draw'),       # bl draw_picture, last one of the tab
             (0x037724, 0x54FFBDE8, 'b', 'chosen'),      # b.hi row_done: a row of the tab was pressed
             (0x036E40, 0x940233B4, 'bl', 'reset'),      # bl set_layout, "Return to Default Settings"
+        ]),
+    # The other three volumes: the same program, found by matching its instructions with Vol. 2's.
+    # Hana Awase New Moon -Mizuchi- v0
+    'D41C6CD3AD183291C16E180B1935AF70A058B535': dict(
+        spare=0x11844C, twin=0x12BEC4, size=1712,
+        settings=0x382D68,
+        art_off=0x26FFB0, art_on=0x270000, hot_spot=0x26BE2C, hint=0x26A9AA,
+        option_tab=0x26EBF0,
+        load_sprites=0x0C4830, add_sprite=0x0C4940, set_art=0x0C4A10, set_flags=0x0C4A90,
+        draw_picture=0x0D5D30, set_colour=0x0CABD0, set_scale=0x0CAC90,
+        set_text=0x0C1380, draw_text=0x0C1420,
+        set_layout=0x0C3C10, sample_text=0x036470,
+        rows=0x0375A8, ask_default=0x0377C0, row_done=0x036D60, tab_loaded=0x0352FC,
+        hooks=[
+            (0x035360, 0x94023D34, 'bl', 'open'),
+            (0x036718, 0x97FFFF56, 'bl', 'name'),
+            (0x037A3C, 0x97FFFA8D, 'bl', 'name'),
+            (0x0352F8, 0xA9464FF4, 'b', 'loaded'),
+            (0x036004, 0x94027F4B, 'bl', 'draw'),
+            (0x0375A4, 0x54FFBDE8, 'b', 'chosen'),
+            (0x036CC0, 0x940233D4, 'bl', 'reset'),
+        ]),
+    # Hana Awase New Moon -Karakurenai Utsutsu- v0
+    'BC3D991826A886EAE170A3CEA60990E2FCE73AF3': dict(
+        spare=0x11829C, twin=0x12BD14, size=1712,
+        settings=0x438D68,
+        art_off=0x2B35A0, art_on=0x2B35F0, hot_spot=0x2AF41C, hint=0x2ADF9A,
+        option_tab=0x2B21E0,
+        load_sprites=0x0C4680, add_sprite=0x0C4790, set_art=0x0C4860, set_flags=0x0C48E0,
+        draw_picture=0x0D5B80, set_colour=0x0CAA20, set_scale=0x0CAAE0,
+        set_text=0x0C11D0, draw_text=0x0C1270,
+        set_layout=0x0C3A60, sample_text=0x036290,
+        rows=0x0373C8, ask_default=0x0375E0, row_done=0x036B80, tab_loaded=0x035124,
+        hooks=[
+            (0x035180, 0x94023D40, 'bl', 'open'),
+            (0x036538, 0x97FFFF56, 'bl', 'name'),
+            (0x03785C, 0x97FFFA8D, 'bl', 'name'),
+            (0x035120, 0xA9464FF4, 'b', 'loaded'),
+            (0x035E24, 0x94027F57, 'bl', 'draw'),
+            (0x0373C4, 0x54FFBDE8, 'b', 'chosen'),
+            (0x036AE0, 0x940233E0, 'bl', 'reset'),
+        ]),
+    # Hana Awase New Moon -Iroha- v0
+    'B18807D5298360F768D739BF6B4112B4EE29A43C': dict(
+        spare=0x1176BC, twin=0x12B134, size=1712,
+        settings=0x361D68,
+        art_off=0x25D538, art_on=0x25D588, hot_spot=0x2593B4, hint=0x257F32,
+        option_tab=0x25C178,
+        load_sprites=0x0C3AA0, add_sprite=0x0C3BB0, set_art=0x0C3C80, set_flags=0x0C3D00,
+        draw_picture=0x0D4FA0, set_colour=0x0C9E40, set_scale=0x0C9F00,
+        set_text=0x0C05F0, draw_text=0x0C0690,
+        set_layout=0x0C2E80, sample_text=0x036240,
+        rows=0x037378, ask_default=0x037590, row_done=0x036B30, tab_loaded=0x0350D4,
+        hooks=[
+            (0x035130, 0x94023A5C, 'bl', 'open'),
+            (0x0364E8, 0x97FFFF56, 'bl', 'name'),
+            (0x03780C, 0x97FFFA8D, 'bl', 'name'),
+            (0x0350D0, 0xA9464FF4, 'b', 'loaded'),
+            (0x035DD4, 0x94027C73, 'bl', 'draw'),
+            (0x037374, 0x54FFBDE8, 'b', 'chosen'),
+            (0x036A90, 0x940230FC, 'bl', 'reset'),
         ]),
 }
 
