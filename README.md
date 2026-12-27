@@ -10,7 +10,6 @@ Kho lưu trữ quy chuẩn dịch thuật, skill dự án và tiến độ Việ
 * `scripts/Hana Awase Vol 1 - Mizuchi (JP_EN).xlsx` — Bảng kịch bản Vol. 1 (*Mizuchi-hen*), **17.518 dòng**, 17.511 dòng đã có tiếng Việt. 7 dòng còn lại là ô hệ thống không có chữ.
 * `scripts/Hana Awase Vol 2 - Himeutsugi (JP_EN).xlsx` — Bảng kịch bản Vol. 2 (*Himeutsugi-hen*), **19.851 dòng**.
 * `scripts/Hana Awase Vol 3 - Karakurenai Utsutsu (JP_EN).xlsx` — Bảng kịch bản Vol. 3 (*Karakurenai/Utsutsu-hen*), **24.278 dòng** (nguồn dịch chính: tiếng Nhật, đối chiếu Trung/Anh).
-* `scripts/Hana Awase Vol 4 - Iroha (JP_EN).xlsx` — Bảng kịch bản Vol. 4 (*Iroha-hen*), **16.079 dòng**, 15.773 dòng đã có tiếng Việt. 306 dòng còn để trống, phần lớn thuộc các cảnh nhạy cảm.
 
 ## Tải bản mod (Vol. 2 và Vol. 3)
 

@@ -2,9 +2,11 @@
 
 Usage:  python vi_exe.py <original main> <output main> <vn_font.ttf>
 
-Works on the v0 executable of two games, told apart by their build ID (GAMES):
+Works on the v0 executable of the four games, told apart by their build ID (GAMES):
+  Vol. 1 -Mizuchi-      0100378019CCC000
   Vol. 2 -Himeutsugi-   01008D8019CCE000
   Vol. 3 -Karakurenai-  0100380019CD0000
+  Vol. 4 -Iroha-        010031A019CD2000
 
 The game draws text with the Switch's shared system fonts, which have no glyph for most Vietnamese
 letters. Vietnamese takes the Traditional Chinese slot; Japanese, English and Simplified Chinese
@@ -24,9 +26,10 @@ stay as they were. Changes:
 6. The relabelled button pictures come from a second archive, romfs/vi_pac.hed + .mrg
    (vi_buttons.py), registered next to allpac.
 
-The new data sits in the unused bytes after .rodata. The new code sits in the unused bytes after
-.text (Vol. 3) or, where those are too few, in a function that the executable holds several times
-(Vol. 2: its first instruction becomes a jump to a twin, the rest is free). The segment sizes are
+The new data sits in the unused bytes after .rodata, or in front of the new code where those are too
+few (Vol. 4). The new code sits in the unused bytes after .text (Vol. 3 and 4) or, where those are too
+few, in a function that the executable holds several times (Vol. 1 and 2: its first instruction becomes
+a jump to a twin, the rest is free). The segment sizes are
 enlarged to cover the additions. Ryujinx only loads bytes inside the segment sizes, so this has to be
 a whole main, not an IPS.
 """
@@ -76,7 +79,7 @@ class Game:
 
     def __init__(self, name, text_end, text_new, ro_base, ro_size, ro_new, widths, lang_cursor,
                  open_file, get_file_size, read_file, close_file, get_allocator, open_archive, load_file,
-                 hooks, twins=None):
+                 hooks, twins=None, data_in_text=False):
         self.name = name
         self.text_end, self.text_new = text_end, text_new
         self.ro_base, self.ro_size, self.ro_new = ro_base, ro_size, ro_new
@@ -88,6 +91,7 @@ class Game:
         self.open_archive, self.load_file = open_archive, load_file
         self.hooks = hooks                      # addresses, in the order of HOOKS
         self.twins = twins                      # (function to overwrite, identical function, size)
+        self.data_in_text = data_in_text        # the new data goes after .text, before the new code
         assert len(hooks) == len(HOOKS)
 
     def code_space(self):
@@ -99,6 +103,15 @@ class Game:
 
 
 GAMES = {
+    'd41c6cd3ad183291c16e180b1935af70a058b535': Game(
+        'Vol. 1 -Mizuchi- 0100378019CCC000 v0',
+        text_end=0x160E60, text_new=0x160E60, ro_base=0x161000, ro_size=0xFE938, ro_new=0xFF000,
+        widths=0x228A60, lang_cursor=0x803E00,
+        open_file=0x15F920, get_file_size=0x15FC60, read_file=0x15FF20, close_file=0x15F870,
+        get_allocator=0x10EBE0, open_archive=0xD2120, load_file=0xC0120,
+        hooks=(0x0DF3A4, 0x0DB318, 0x0DB348, 0x0DB780, 0x0DB7B0, 0x0DC434, 0x0BA574, 0x0BA5FC,
+               0x0379CC, 0x034FD4, 0x0666D0, 0x0C5478, 0x0C0120),
+        twins=(0x13EE0C, 0x12BEC4, 1712)),
     '5da368ccad8c1ac9cbdd6d42ec89ae2a3e55e5c5': Game(
         'Vol. 2 -Himeutsugi- 01008D8019CCE000 v0',
         text_end=0x160F60, text_new=0x160F60, ro_base=0x161000, ro_size=0x12F2F8, ro_new=0x130000,
@@ -116,6 +129,15 @@ GAMES = {
         get_allocator=0x10EA30, open_archive=0xD1F70, load_file=0xBFF70,
         hooks=(0x0DF1F4, 0x0DB168, 0x0DB198, 0x0DB5D0, 0x0DB600, 0x0DC284, 0x0BA3F4, 0x0BA47C,
                0x0377EC, 0x034F88, 0x0665B0, 0x0C52C8, 0x0BFF70)),
+    'b18807d5298360f768d739bf6b4112b4ee29a43c': Game(
+        'Vol. 4 -Iroha- 010031A019CD2000 v0',
+        text_end=0x1600D0, text_new=0x161000, ro_base=0x161000, ro_size=0xEEF40, ro_new=0xEEF40,
+        widths=0x219070, lang_cursor=0x7DF498,
+        open_file=0x15EB90, get_file_size=0x15EED0, read_file=0x15F190, close_file=0x15EAE0,
+        get_allocator=0x10DE50, open_archive=0xD1390, load_file=0xBF390,
+        hooks=(0x0DE614, 0x0DA588, 0x0DA5B8, 0x0DA9F0, 0x0DAA20, 0x0DB6A4, 0x0B9804, 0x0B988C,
+               0x03779C, 0x034F38, 0x0658E0, 0x0C46E8, 0x0BF390),
+        data_in_text=True),
 }
 
 
@@ -337,17 +359,20 @@ def cave_source(game):
 
 
 def build_cave(game):
-    path = game.ro_base + game.ro_size
+    start, end = game.code_space()
+    path = start if game.data_in_text else game.ro_base + game.ro_size
     table = (path + len(FONT_PATH) + 7) & ~7
     data = FONT_PATH + bytes(table - path - len(FONT_PATH)) + table_bytes()
     hed = path + len(data)
     mrg = hed + len(PACK_NAMES[0])
     data += b''.join(PACK_NAMES) + bytes(32)         # open_archive reads 32 bytes of the .mrg name
-    start, end = game.code_space()
+    if game.data_in_text:
+        data += bytes(-len(data) % 16)
+        start += len(data)
     code, labels = assemble(cave_source(game), start, {'path': path, 'table': table, 'hed': hed, 'mrg': mrg})
     assert start + len(code) <= end, len(code)
-    assert path + len(data) <= game.ro_base + game.ro_new, len(data)
-    return start, code, labels, data
+    assert game.data_in_text or path + len(data) <= game.ro_base + game.ro_new, len(data)
+    return start, code, labels, path, data
 
 
 def widths(font_path):
@@ -398,14 +423,17 @@ def patch(raw, font_path):
     segs = read_nso(raw)
     text, ro = segs[0][1], segs[1][1]
     assert len(text) == game.text_end and len(ro) == game.ro_size and segs[1][0] == game.ro_base
-    start, code, labels, data = build_cave(game)
+    start, code, labels, path, data = build_cave(game)
     text += bytes(game.text_new - game.text_end)
     if game.twins:
         spare, twin, size = game.twins
         assert branch_words(text, spare, size) == branch_words(text, twin, size), 'not the same function'
         text[spare:spare + 4] = assemble([('b', twin)], spare, {})[0]
     text[start:start + len(code)] = code
-    ro += data + bytes(game.ro_new - game.ro_size - len(data))
+    if game.data_in_text:
+        text[path:path + len(data)] = data
+    else:
+        ro += data + bytes(game.ro_new - game.ro_size - len(data))
     for addr, (target, original, _) in zip(game.hooks, HOOKS):
         assert struct.unpack_from('<I', text, addr)[0] == original, ('unexpected instruction', hex(addr))
         branch, _ = assemble([('b' if target in ENTRY_HOOKS else 'bl', labels[target])], addr, {})

@@ -4,7 +4,7 @@ Usage:  python vi_buttons.py <original romfs dir> <output romfs dir> [preview di
         -> vi_pac.hed, vi_pac.mrg (and PNG previews of the two pictures)
 
 The buttons are pictures inside romfs/allpac.mrg (2.2 GB): LANG_SEL.MRG (the first-boot screen) and
-CONF_PARTS_2.MRG in Vol. 2, CONF_PARTS_3.MRG in Vol. 3 (Config > TEXT). A mod replaces whole files, so instead of allpac this writes a
+CONF_PARTS.MRG (Vol. 1) or CONF_PARTS_<volume>.MRG (Vol. 2 to 4), Config > TEXT. A mod replaces whole files, so instead of allpac this writes a
 second archive holding only those two; vi_exe.py makes the game read them from there (IDS order).
 
 The formats are in mrg.py, mzx0.py and picture.py.
@@ -22,9 +22,9 @@ from picture import Picture
 LABEL = 'Tiếng Việt'
 # Times New Roman, on Windows and on macOS
 FONTS = (r'C:\Windows\Fonts\times.ttf', '/System/Library/Fonts/Supplemental/Times New Roman.ttf')
-# (name, number in allpac), the same numbers in both games; the position here is the entry number in
+# (name, number in allpac), the same numbers in all four games; the position here is the entry number in
 # vi_pac (vi_exe.py uses both)
-FILES = (('LANG_SEL.MRG', 17), ('CONF_PARTS_?.MRG', 7))
+FILES = (('LANG_SEL.MRG', 17), ('CONF_PARTS*.MRG', 7))
 
 
 def background(cells, rect, clear=None):
