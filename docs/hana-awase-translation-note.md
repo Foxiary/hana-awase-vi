@@ -106,6 +106,8 @@ Cốt truyện *Hana Awase* trải dài qua 4 phần với nhiều lớp vòng l
 * **Dấu gạch dài đôi `——` (`――`):** Không bê nguyên; đối chiếu bản Anh để chọn `—`, `...` hoặc tách câu.
 * **Ngoặc kép:** Dùng ngoặc thẳng `"..."` (trong ngoặc dùng `'...'`), không dùng ngoặc cong `“ ”`.
 * **Dấu chấm & ba chấm:** Không dùng `。` hay `…`; luôn dùng `.` và ba dấu chấm thường `...`.
+* **Chữ nghiêng `{,...}`:** Chép mã theo đúng những chỗ bản Anh in nghiêng (tên bài hát, thơ, từ nhấn mạnh, tiếng động/cảm thán). Viết sát dấu câu, không để khoảng trắng thừa sau `}` như bản Anh *(ví dụ `{,Haizz}...`, `{,Á}!?`, `{,lỡ},`)*. Bản Anh chỉ dùng `{,...}` thì bản Việt không thêm ngoặc kép *(ví dụ `{,Khúc Ca Thiên Địa}`)*.
+* **Dấu `*`:** Là ký tự thường, game hiện nguyên văn. Không chép `*` bao quanh `{,...}` của bản Anh; chỉ gõ khi thật sự muốn hiện kiểu `*hự*!` *(ngoại lệ: `**AA` là biến tên nhân vật chính)*.
 * **Ký hiệu game:** Giữ nguyên `**AA`, `${...}`; ngắt thơ bằng `^`; `<chữ|cách đọc>` khi cần giữ cả chữ lẫn chú âm.
 
 ---

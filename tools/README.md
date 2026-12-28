@@ -17,6 +17,7 @@ Bạn cần tự dump `romfs` và `exefs` từ bản game của mình. File củ
 - Lần đầu mở game, con trỏ ở màn "Language Select" đứng sẵn ở "Tiếng Việt". Đã có file save thì vào CONFIG > TEXT > Language.
 - Khi chọn Tiếng Việt, menu và tên mặc định của nhân vật chính hiển thị theo bản tiếng Anh.
 - Khung tên người nói hiện tên tiếng Việt, lấy từ `hanaawase_speaker_vi.csv`. Các tên này là chữ trong file chạy, mỗi ngôn ngữ một bảng; `vi_exe.py` ghi bản tiếng Việt vào cuối `vn_font.ttf` và cho bảng tiếng Trung phồn thể trỏ vào đó.
+- Chữ nghiêng: gõ `{,chữ}` trong cột `Tiếng Việt`, giống cột tiếng Anh.
 - Bài thơ trong mục Poems là hình. `vi_buttons.py` vẽ lại từ cột `Tiếng Việt` của tab `Poems` (ô trống thì giữ tiếng Anh), đặt vào chỗ hình tiếng Trung phồn thể. Bốn tập dùng chung 64 bài.
 - File chạy được vá để nạp thêm `vn_font.ttf` (font hệ thống của Switch thiếu chữ Việt), ngắt dòng theo từ và chừa mép phải.
 
@@ -41,6 +42,14 @@ python vi_exe.py dump\exefs\main mod\exefs\main mod\romfs\vn_font.ttf
 ```
 
 `sheet.xlsx` là cả bảng dịch tải về (trong Google Sheets: Tệp > Tải xuống > Microsoft Excel). Bảng chia tab theo route; script đọc mọi tab đang hiện có các cột `ID`, `English`, `Tiếng Việt`, bỏ qua tab ẩn, và ghép theo `ID` nên thứ tự tab không quan trọng. Mỗi dòng phải có đúng một lần; riêng tab `Bonus SS` chỉ giữ special story của tập đó (Vol. 3 giữ hai: Karakurenai và Utsutsu), dòng của các truyện còn lại hiện tiếng Anh. Hàng có `ID` không phải số bị `vi_text.py` bỏ qua: đó là tab `Poems` (chữ nằm trong ảnh), phần này do `vi_buttons.py` dùng. Cũng nhận một hoặc nhiều file CSV. Ô tiếng Việt để trống thì game hiện câu tiếng Anh.
+
+### Chữ nghiêng
+
+Trong bảng dịch, bọc chữ cần nghiêng bằng `{,` và `}` như cột tiếng Anh: `Anh sẽ yêu em thật {,dịu dàng}.`, `{,Haizz}... Mệt quá.` Dấu cách quanh mã gõ sao cũng được, `vi_text.py` tự sắp lại lúc build.
+
+- Cả câu nghiêng thì dài bao nhiêu cũng được. Phần nghiêng đứng sau chữ thường chỉ được tối đa 40 ký tự: dài hơn có thể làm game treo, nên `vi_text.py` để phần đó chữ thường và báo số dòng.
+- Gõ sai mã (thiếu `}`, thiếu dấu phẩy, lồng nhau) thì build dừng và báo dòng sai.
+- Cuối lượt, `vi_text.py` đếm các dòng bản tiếng Anh có chữ nghiêng mà bản tiếng Việt không có.
 
 `vi_exe.py` chỉ nhận đúng file `main` của bản v0 của bốn tập trên (kiểm bằng build ID).
 
@@ -83,6 +92,7 @@ Trạng thái: bản cho Vol. 2 (Himeutsugi) đã tự thắng được trong ga
 | `vi_text.py`, `vi_buttons.py`, `vi_exe.py`, `vi_font.py` | Bốn bước build ở trên |
 | `vi_poems.py` | Vẽ hình bài thơ tiếng Việt cho `vi_buttons.py` |
 | `hanaawase_speaker_vi.csv` | Tên người nói tiếng Anh → tiếng Việt, cho khung tên |
+| `vi_italic.py` | Sắp lại mã chữ nghiêng cho game hiển thị đúng, `vi_text.py` gọi khi build |
 | `battle_mod.py` | Tự thắng trận đánh bài hoặc tối đa chỉ số (mục trên) |
 | `a64.py` | Trình hợp dịch AArch64 nhỏ cho `vi_exe.py` và `battle_mod.py` |
 | `mrg.py`, `mzx0.py`, `scripttext.py`, `allscr.py`, `picture.py` | Phần chung của engine HuneX |

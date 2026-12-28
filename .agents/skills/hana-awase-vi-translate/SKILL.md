@@ -169,8 +169,8 @@ Dịch, hiệu đính và kiểm tra nhất quán kịch bản, lời thoại, l
    * **Ngoặc kép:** Lời nói, trích dẫn và từ nhấn mạnh (`「」`, `『』`, `“”`) dùng ngoặc thẳng `"..."`; ngoặc nằm trong ngoặc dùng `'...'`. Không dùng ngoặc cong `“ ”`.
    * **Chọn `[]` hay `"..."`:** Theo cách dùng của **bản tiếng Anh**, không theo loại ngoặc của tiếng Nhật.
      * `[]`: tiêu đề phần hướng dẫn và lựa chọn của hệ thống *(ví dụ [Giải thích Kasen: Luật cơ bản])*. Tên bài thế trong phần hướng dẫn cũng dùng `[]` *(ví dụ [Xuân Hạ Thu Đông]; các dòng này không có tiếng Anh để đối chiếu)*.
-     * `"..."`: biệt danh, bút danh, tên đội tự đặt (`〔〕`), tiêu đề truyện trong Bonus CDSS (`【】`) và tên bài hát (`《》`) *(ví dụ "Chú sâu nhung", "Xúc", "Khúc Ca Thiên Địa")*.
-     * Không chép mã `{,...}` của bản Anh. Khi mã bao tên bài hát hoặc nội dung thư, tin nhắn thì bản Việt dùng `"..."`; khi chỉ nhấn một từ hoặc tả tiếng động (`{,must}`, `{,sigh}`) thì không thêm ngoặc kép.
+     * `"..."`: biệt danh, bút danh, tên đội tự đặt (`〔〕`), tiêu đề truyện trong Bonus CDSS (`【】`) và tên bài hát (`《》`) *(ví dụ "Chú sâu nhung", "Xúc"; nếu bản Anh bọc mã `{,...}` thay vì ngoặc kép thì theo `{,...}`, ví dụ `{,Khúc Ca Thiên Địa}`)*.
+     * Chép mã in nghiêng `{,...}` theo đúng bản Anh (áp dụng cho cả tên bài hát, thơ, từ nhấn mạnh và tiếng động/cảm thán). Viết sát dấu câu bình thường, không để khoảng trắng thừa sau `}` như bản Anh *(ví dụ `{,Haizz}...`, `{,Á}!?`, `{,lỡ},`, `{,Khúc Ca Thiên Địa}`)*. Khi bản Anh chỉ dùng `{,...}` (không kèm ngoặc kép) thì bản Việt cũng không thêm `"..."`.
      * Không dùng ngoặc của tiếng Nhật/Trung (`【】`, `［］`, `《》`, `〔〕`).
    * **Dấu chấm `。`:** Đây là dấu của tiếng Nhật, không dùng trong bản tiếng Việt. `...。` viết thành `...`; câu thường kết bằng dấu `.`.
    * **Dấu ba chấm:** Viết ba dấu chấm thường `...`, không dùng ký tự `…`; `……` cũng chỉ viết `...`.
@@ -179,6 +179,8 @@ Dịch, hiệu đính và kiểm tra nhất quán kịch bản, lời thoại, l
      * `**AA`: tên người chơi tự đặt. Giữ nguyên từng ký tự, đứng đúng chỗ của tên; không đổi thành "Mikoto", không dịch, không thêm dấu cách ở giữa.
      * Nhiều câu có hai dòng liền nhau: một dòng gọi "Mikoto", một dòng dùng `**AA` hoặc đại từ (cho người chơi đổi tên). Dịch hai dòng giống nhau, chỉ khác chỗ gọi tên.
      * `${...}`: số do game điền vào. Giữ nguyên.
+     * `{,...}`: mã in nghiêng. Chép từ bản Anh sang bản Việt đúng những chỗ cần in nghiêng, viết sát dấu câu (không để khoảng trắng thừa sau `}`). Phần nghiêng đứng sau chữ thường dài tối đa 40 ký tự (dài hơn thì bản mod để chữ thường, tránh treo game); cả câu nghiêng thì không giới hạn.
+     * `*`: ký tự thường, game hiện nguyên văn trên màn hình. Không chép `*` bao quanh mã `{,...}` của bản Anh; chỉ gõ khi thật sự muốn hiện kiểu `*hự*!`, còn lại viết thẳng *(ngoại lệ: `**AA` là biến tên nhân vật chính, phải giữ nguyên)*.
      * `^`: ngắt dòng. Trong thơ, đặt `^` giữa câu 6 và câu 8 (tab `Poems` thì xuống dòng trong ô); trong lời thoại thường có thể bỏ vì bản mod tự ngắt dòng.
      * `＜chữ｜cách đọc＞`: chú âm của tiếng Nhật. Bình thường chỉ dịch nghĩa, bỏ phần cách đọc; khi cần giữ cả hai thì viết `<chữ|cách đọc>`, bản mod sẽ hiện "chữ (cách đọc)".
    * Kiểm tra tính nhất quán với **quy tắc của thế giới và nguyên tắc nhân vật** — đặc biệt ở các cảnh ẩn dụ/ngụ ý tình dục (ví dụ: không dịch lệch thành OOC trái với quy tắc giữ sự "thuần khiết" cho Minamo của Karakurenai).

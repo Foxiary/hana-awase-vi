@@ -11,6 +11,9 @@ not a number are not game lines (the "Poems" tab, whose text is pictures) and ar
 The one exception is the special stories: a volume's sheet keeps only its own (Vol. 3 keeps two),
 and the lines of the others stay English. A story is either there in full or left out in full.
 
+{,text} is the game's code for italics, in the Vietnamese as in the English; vi_italic.py writes it
+the way the game can lay out.
+
 The other three languages are copied byte for byte. In the game, pick the "Tiếng Việt" button
 (vi_buttons.py and vi_exe.py make the third language button that).
 """
@@ -19,6 +22,7 @@ import re
 import sys
 import unicodedata
 
+import vi_italic
 from scripttext import LANGS, parse, replace_language
 
 SLOT = 'cht'
@@ -111,11 +115,32 @@ def vi_lines(paths, en_lines):
     return out
 
 
+def with_italics(lines, en_lines):
+    out, bad, upright = list(lines), [], []
+    for i, line in enumerate(lines):
+        if line == en_lines[i]:
+            continue                    # not translated
+        if '{,' in en_lines[i] and '{,' not in line:
+            upright.append(i)
+        try:
+            out[i], too_long = vi_italic.safe(line)
+        except vi_italic.BadCode:
+            bad.append((i, line))
+            continue
+        for part in too_long:
+            print('line %d: left upright, too long for italics inside a line: %s' % (i, part))
+    assert not bad, ('{,...} not written right', bad)
+    if upright:
+        print('%d lines have italics in English but not in Vietnamese: %s%s'
+              % (len(upright), ', '.join(map(str, upright[:10])), ', ...' * (len(upright) > 10)))
+    return out
+
+
 def build(src, sheets, dst):
     with open(src, 'rb') as f:
         original = f.read()
     before = parse(original)
-    lines = vi_lines(sheets, before['en'])
+    lines = with_italics(vi_lines(sheets, before['en']), before['en'])
     data = replace_language(original, SLOT, lines)
     with open(dst, 'wb') as f:
         f.write(data)
