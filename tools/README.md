@@ -15,10 +15,12 @@ Bạn cần tự dump `romfs` và `exefs` từ bản game của mình. File củ
 
 - Tiếng Việt nằm ở ô của tiếng Trung phồn thể, nút đổi tên thành "Tiếng Việt". Nhật, Anh và Trung giản thể giữ nguyên.
 - Lần đầu mở game, con trỏ ở màn "Language Select" đứng sẵn ở "Tiếng Việt". Đã có file save thì vào CONFIG > TEXT > Language.
-- Khi chọn Tiếng Việt, menu và tên nhân vật mặc định hiển thị theo bản tiếng Anh.
+- Khi chọn Tiếng Việt, menu và tên mặc định của nhân vật chính hiển thị theo bản tiếng Anh.
+- Khung tên người nói hiện tên tiếng Việt, lấy từ `hanaawase_speaker_vi.csv`. Các tên này là chữ trong file chạy, mỗi ngôn ngữ một bảng; `vi_exe.py` ghi bản tiếng Việt vào cuối `vn_font.ttf` và cho bảng tiếng Trung phồn thể trỏ vào đó.
+- Bài thơ trong mục Poems là hình. `vi_buttons.py` vẽ lại từ cột `Tiếng Việt` của tab `Poems` (ô trống thì giữ tiếng Anh), đặt vào chỗ hình tiếng Trung phồn thể. Bốn tập dùng chung 64 bài.
 - File chạy được vá để nạp thêm `vn_font.ttf` (font hệ thống của Switch thiếu chữ Việt), ngắt dòng theo từ và chừa mép phải.
 
-Trạng thái: bản thử, chưa thử trên máy Switch thật.
+Trạng thái: bản thử, chưa thử trên máy Switch thật. Khung tên và bài thơ tiếng Việt mới chạy trên mô phỏng, chưa xem trong game.
 
 - Vol. 3: đã kiểm trên Ryujinx màn chọn ngôn ngữ; lời thoại và màn Config chưa được kiểm hết.
 - Vol. 2: đã mở được trong game trên Astris (macOS); lời thoại chưa xem hết.
@@ -34,11 +36,11 @@ Các lệnh giống nhau cho cả bốn tập, công cụ tự nhận ra tập t
 mkdir mod\romfs, mod\exefs
 python vi_font.py Roboto-Regular.ttf mod\romfs\vn_font.ttf
 python vi_text.py dump\romfs\script_text.mrg sheet.xlsx mod\romfs\script_text.mrg
-python vi_buttons.py dump\romfs mod\romfs preview
+python vi_buttons.py dump\romfs mod\romfs sheet.xlsx preview
 python vi_exe.py dump\exefs\main mod\exefs\main mod\romfs\vn_font.ttf
 ```
 
-`sheet.xlsx` là cả bảng dịch tải về (trong Google Sheets: Tệp > Tải xuống > Microsoft Excel). Bảng chia tab theo route; script đọc mọi tab đang hiện có các cột `ID`, `English`, `Tiếng Việt`, bỏ qua tab ẩn, và ghép theo `ID` nên thứ tự tab không quan trọng. Mỗi dòng phải có đúng một lần; riêng tab `Bonus SS` chỉ giữ special story của tập đó (Vol. 3 giữ hai: Karakurenai và Utsutsu), dòng của các truyện còn lại hiện tiếng Anh. Hàng có `ID` không phải số (tab `Poems`, chữ lấy từ ảnh) được bỏ qua. Cũng nhận một hoặc nhiều file CSV. Ô tiếng Việt để trống thì game hiện câu tiếng Anh.
+`sheet.xlsx` là cả bảng dịch tải về (trong Google Sheets: Tệp > Tải xuống > Microsoft Excel). Bảng chia tab theo route; script đọc mọi tab đang hiện có các cột `ID`, `English`, `Tiếng Việt`, bỏ qua tab ẩn, và ghép theo `ID` nên thứ tự tab không quan trọng. Mỗi dòng phải có đúng một lần; riêng tab `Bonus SS` chỉ giữ special story của tập đó (Vol. 3 giữ hai: Karakurenai và Utsutsu), dòng của các truyện còn lại hiện tiếng Anh. Hàng có `ID` không phải số bị `vi_text.py` bỏ qua: đó là tab `Poems` (chữ nằm trong ảnh), phần này do `vi_buttons.py` dùng. Cũng nhận một hoặc nhiều file CSV. Ô tiếng Việt để trống thì game hiện câu tiếng Anh.
 
 `vi_exe.py` chỉ nhận đúng file `main` của bản v0 của bốn tập trên (kiểm bằng build ID).
 
@@ -79,6 +81,8 @@ Trạng thái: bản cho Vol. 2 (Himeutsugi) đã tự thắng được trong ga
 | `hanaawase_speakers.py` | Tìm người nói của từng dòng từ kịch bản; bảng tên nằm trong file |
 | `hanaawase_speaker_map.csv` | Mã khung tên → nhân vật, kèm căn cứ |
 | `vi_text.py`, `vi_buttons.py`, `vi_exe.py`, `vi_font.py` | Bốn bước build ở trên |
+| `vi_poems.py` | Vẽ hình bài thơ tiếng Việt cho `vi_buttons.py` |
+| `hanaawase_speaker_vi.csv` | Tên người nói tiếng Anh → tiếng Việt, cho khung tên |
 | `battle_mod.py` | Tự thắng trận đánh bài hoặc tối đa chỉ số (mục trên) |
 | `a64.py` | Trình hợp dịch AArch64 nhỏ cho `vi_exe.py` và `battle_mod.py` |
 | `mrg.py`, `mzx0.py`, `scripttext.py`, `allscr.py`, `picture.py` | Phần chung của engine HuneX |

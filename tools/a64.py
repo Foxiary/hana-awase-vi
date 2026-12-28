@@ -40,6 +40,9 @@ def encode(op, args, pc, labels):
         d, sf = reg(args[0])
         n, _ = reg(args[1])
         imm = args[2]
+        if isinstance(imm, str):                      # add xd, xn, xm
+            assert op == 'add' and len(args) == 3
+            return 0x0B000000 | (sf << 31) | (reg(imm)[0] << 16) | (n << 5) | d
         shift = args[3] if len(args) > 3 else 0
         assert 0 <= imm < 4096 and shift in (0, 12)
         base = {'add': 0x11000000, 'sub': 0x51000000}[op]

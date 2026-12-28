@@ -1,6 +1,8 @@
 """Patch exefs/main of Hana Awase New Moon for Vietnamese text.
 
 Usage:  python vi_exe.py <original main> <output main> <vn_font.ttf>
+        The Vietnamese speaker names are also written to the end of vn_font.ttf, where the game reads
+        them: ship the font as this command leaves it.
 
 Works on the v0 executable of the four games, told apart by their build ID (GAMES):
   Vol. 1 -Mizuchi-      0100378019CCC000
@@ -25,15 +27,21 @@ stay as they were. Changes:
 5. The language screen of the first boot starts with its cursor on Vietnamese.
 6. The relabelled button pictures come from a second archive, romfs/vi_pac.hed + .mrg
    (vi_buttons.py), registered next to allpac.
+7. Speaker names (the name plates) are text in the executable, one table per language. The
+   Traditional Chinese table is free: at start its pointers are moved to the names at the end of
+   vn_font.ttf (NAMES_CSV), and the places that read a name use that table when Vietnamese is chosen.
+8. The poems of the Poems gallery are pictures, picked by language the same way: it uses the
+   Traditional Chinese ones, which vi_pac replaces with Vietnamese ones (vi_poems.py).
 
 The new data sits in the unused bytes after .rodata, or in front of the new code where those are too
-few (Vol. 4). The new code sits in the unused bytes after .text (Vol. 3 and 4) or, where those are too
-few, in a function that the executable holds several times (Vol. 1 and 2: its first instruction becomes
-a jump to a twin, the rest is free). The segment sizes are
-enlarged to cover the additions. Ryujinx only loads bytes inside the segment sizes, so this has to be
-a whole main, not an IPS.
+few (Vol. 4). The new code sits in the unused bytes after .text (Vol. 4) or, where those are too few, in
+a function that the executable holds several times (Vol. 1 to 3: its first instruction becomes a jump
+to a twin, the rest is free). The segment sizes are enlarged to cover the additions. Ryujinx only loads
+bytes inside the segment sizes, so this has to be a whole main, not an IPS.
 """
+import csv
 import hashlib
+import os
 import struct
 import sys
 
@@ -53,6 +61,12 @@ VI_FLAG = 0x196                         # s16 in the settings block, unused by t
 ENGLISH, VI_SLOT = 1, 2                 # VI_SLOT = script_text language and button of Vietnamese
 PACK_SLOT = 12                          # free archive slot; a file of it is (slot - 6) << 16 | entry
 PACK_NAMES = (b'vi_pac.hed\0', b'vi_pac.mrg\0')
+NAMES_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hanaawase_speaker_vi.csv')
+NAME_COUNT = 336                        # names per language table, numbered like the script's name plates
+NAME_BYTES = 128                        # the game copies this many bytes of a name
+# The instructions that read the language to pick a name table: "ldrsh dst, [base, #LANG_FIELD]".
+# The same registers in all four games; the addresses are in GAMES, in this order.
+NAME_READS = (('x9', 'x9'), ('x10', 'x10'), ('x19', 'x10'), ('x10', 'x10'), ('x21', 'x10'), ('x8', 'x8'), ('x9', 'x9'))
 
 # What each hook replaces: (label of the routine to call, original word, comment). The addresses are in
 # GAMES, in this order.
@@ -79,7 +93,7 @@ class Game:
 
     def __init__(self, name, text_end, text_new, ro_base, ro_size, ro_new, widths, lang_cursor,
                  open_file, get_file_size, read_file, close_file, get_allocator, open_archive, load_file,
-                 hooks, twins=None, data_in_text=False):
+                 hooks, name_list, name_reads, poem_read, twins=None, data_in_text=False):
         self.name = name
         self.text_end, self.text_new = text_end, text_new
         self.ro_base, self.ro_size, self.ro_new = ro_base, ro_size, ro_new
@@ -92,7 +106,10 @@ class Game:
         self.hooks = hooks                      # addresses, in the order of HOOKS
         self.twins = twins                      # (function to overwrite, identical function, size)
         self.data_in_text = data_in_text        # the new data goes after .text, before the new code
-        assert len(hooks) == len(HOOKS)
+        self.name_list = name_list              # pointers to the four name tables, by language
+        self.name_reads = name_reads            # addresses, in the order of NAME_READS
+        self.poem_read = poem_read              # the Poems gallery picking its pictures by language
+        assert len(hooks) == len(HOOKS) and len(name_reads) == len(NAME_READS)
 
     def code_space(self):
         """-> (start, end) of the bytes the new code may use."""
@@ -111,6 +128,8 @@ GAMES = {
         get_allocator=0x10EBE0, open_archive=0xD2120, load_file=0xC0120,
         hooks=(0x0DF3A4, 0x0DB318, 0x0DB348, 0x0DB780, 0x0DB7B0, 0x0DC434, 0x0BA574, 0x0BA5FC,
                0x0379CC, 0x034FD4, 0x0666D0, 0x0C5478, 0x0C0120),
+        name_list=0x35ACC0, name_reads=(0x065E9C, 0x070704, 0x070DA0, 0x0710E4, 0x071C84, 0x0A01E8, 0x0A378C),
+        poem_read=0x05F380,
         twins=(0x13EE0C, 0x12BEC4, 1712)),
     '5da368ccad8c1ac9cbdd6d42ec89ae2a3e55e5c5': Game(
         'Vol. 2 -Himeutsugi- 01008D8019CCE000 v0',
@@ -120,15 +139,20 @@ GAMES = {
         get_allocator=0x10ECE0, open_archive=0xD2220, load_file=0xC0220,
         hooks=(0x0DF4A4, 0x0DB418, 0x0DB448, 0x0DB880, 0x0DB8B0, 0x0DC534, 0x0BA684, 0x0BA70C,
                0x037B4C, 0x03513C, 0x0667C0, 0x0C5578, 0x0C0220),
+        name_list=0x3DED80, name_reads=(0x065F8C, 0x0707D4, 0x070E70, 0x0711B4, 0x071D54, 0x0A0320, 0x0A38C4),
+        poem_read=0x05F480,
         twins=(0x13EF0C, 0x12BFC4, 1712)),
     'bc3d991826a886eae170a3cea60990e2fce73af3': Game(
         'Vol. 3 -Karakurenai- 0100380019CD0000 v0',
-        text_end=0x160CB0, text_new=0x161000, ro_base=0x161000, ro_size=0x140578, ro_new=0x141000,
+        text_end=0x160CB0, text_new=0x160CB0, ro_base=0x161000, ro_size=0x140578, ro_new=0x141000,
         widths=0x26A698, lang_cursor=0x8B9E00,
         open_file=0x15F770, get_file_size=0x15FAB0, read_file=0x15FD70, close_file=0x15F6C0,
         get_allocator=0x10EA30, open_archive=0xD1F70, load_file=0xBFF70,
         hooks=(0x0DF1F4, 0x0DB168, 0x0DB198, 0x0DB5D0, 0x0DB600, 0x0DC284, 0x0BA3F4, 0x0BA47C,
-               0x0377EC, 0x034F88, 0x0665B0, 0x0C52C8, 0x0BFF70)),
+               0x0377EC, 0x034F88, 0x0665B0, 0x0C52C8, 0x0BFF70),
+        name_list=0x410950, name_reads=(0x065D7C, 0x0705C4, 0x070C60, 0x070FA4, 0x071B44, 0x0A0060, 0x0A3604),
+        poem_read=0x05F2A0,
+        twins=(0x13EC5C, 0x12BD14, 1712)),
     'b18807d5298360f768d739bf6b4112b4ee29a43c': Game(
         'Vol. 4 -Iroha- 010031A019CD2000 v0',
         text_end=0x1600D0, text_new=0x161000, ro_base=0x161000, ro_size=0xEEF40, ro_new=0xEEF40,
@@ -137,6 +161,8 @@ GAMES = {
         get_allocator=0x10DE50, open_archive=0xD1390, load_file=0xBF390,
         hooks=(0x0DE614, 0x0DA588, 0x0DA5B8, 0x0DA9F0, 0x0DAA20, 0x0DB6A4, 0x0B9804, 0x0B988C,
                0x03779C, 0x034F38, 0x0658E0, 0x0C46E8, 0x0BF390),
+        name_list=0x3398E0, name_reads=(0x0650AC, 0x06F914, 0x06FFB0, 0x0702F4, 0x070E94, 0x09F3F8, 0x0A299C),
+        poem_read=0x05EA80,
         data_in_text=True),
 }
 
@@ -262,6 +288,24 @@ def cave_source(game):
         ('str', 'x23', 'x9'),
         ('ldr', 'x11', 'sp', 0x28),
         ('str', 'x11', 'x10'),
+        # names: the file ends with NAME_COUNT offsets into it, where they start, and NAME_COUNT
+        ('add', 'x9', 'x23', 'x11'),
+        ('sub', 'x9', 'x9', 4),
+        ('ldr', 'w10', 'x9'),
+        ('cmp', 'w10', NAME_COUNT),
+        ('b.ne', 'close'),
+        ('sub', 'x9', 'x9', NAME_COUNT * 4 + 4),
+        ('adrp', 'x12', game.name_list),
+        ('addlo', 'x12', 'x12', game.name_list),
+        ('ldr', 'x12', 'x12', VI_SLOT * 8),         # the Traditional Chinese table
+        'name:',
+        ('ldr', 'w11', 'x9'),
+        ('add', 'x9', 'x9', 4),
+        ('add', 'x11', 'x23', 'x11'),
+        ('str', 'x11', 'x12'),
+        ('add', 'x12', 'x12', 8),
+        ('sub', 'w10', 'w10', 1),
+        ('cbnz', 'w10', 'name'),
         'close:',
         ('ldr', 'x0', 'sp', 0x20),
         ('bl', game.close_file),
@@ -355,7 +399,85 @@ def cave_source(game):
         'file_go:',
         ('stp!', 'x29', 'x30', 'sp', -0x40),        # the instruction the hook replaced
         ('b', game.load_file + 4),
+
+        # ---- names, poems: language of the table to read. Reached with b: some readers are leaf functions.
+        *[line for label, base, out, address in language_reads(game)
+          for line in table_language(label, 'w' + out[1:], base, address + 4)],
     ]
+
+
+def language_reads(game):
+    """-> (label, settings register, destination register, address) of the "ldrsh dst, [settings,
+    #LANG_FIELD]" instructions that pick a table of the Vietnamese slot instead."""
+    reads = [('name%d' % i, base, out, game.name_reads[i]) for i, (base, out) in enumerate(NAME_READS)]
+    return reads + [('poems', 'x8', 'x8', game.poem_read)]
+
+
+def table_language(label, out, settings, back):
+    """Routine replacing "ldrsh out, [settings, #LANG_FIELD]" where a table is picked."""
+    return [
+        label + ':',
+        ('stp!', 'x16', 'x17', 'sp', -0x10),
+        ('ldrh', 'w16', settings, VI_FLAG),
+        ('ldrh', out, settings, LANG_FIELD),
+        ('cbz', 'w16', label + '_done'),
+        ('movz', out, VI_SLOT),
+        label + '_done:',
+        ('ldp.post', 'x16', 'x17', 'sp', 0x10),
+        ('b', back),
+    ]
+
+
+def speaker_names(segs, game, csv_path=NAMES_CSV):
+    """-> the NAME_COUNT Vietnamese names: the game's English table, translated by the CSV."""
+    image = bytearray(segs[2][0] + len(segs[2][1]))
+    for offset, data in segs:
+        image[offset:offset + len(data)] = data
+    mod0 = struct.unpack_from('<I', image, 4)[0]
+    assert image[mod0:mod0 + 4] == b'MOD0'
+    at, tags = mod0 + struct.unpack_from('<i', image, mod0 + 4)[0], {}
+    while struct.unpack_from('<Q', image, at)[0]:
+        tag, value = struct.unpack_from('<QQ', image, at)
+        tags[tag] = value
+        at += 16
+    pointers = {}                                    # R_AARCH64_RELATIVE: where -> what it will hold
+    for k in range(tags[8] // 24):
+        where, info, value = struct.unpack_from('<QQq', image, tags[7] + 24 * k)
+        if info & 0xFFFFFFFF == 1027:
+            pointers[where] = value
+
+    def text(address):
+        if address >= len(image):                    # an empty string of .bss
+            return ''
+        return image[address:image.index(0, address)].decode('utf-8')
+
+    english, chinese = pointers[game.name_list + 8 * ENGLISH], pointers[game.name_list + 8 * VI_SLOT]
+    assert chinese - english == NAME_COUNT * 8
+    with open(csv_path, encoding='utf-8-sig', newline='') as f:
+        vietnamese = {r['Speaker'].strip(): r['speaker_vi'].strip() for r in csv.DictReader(f)}
+    names = []
+    for i in range(NAME_COUNT):
+        name = text(pointers[english + 8 * i]) if english + 8 * i in pointers else ''
+        assert chinese + 8 * i in pointers or not name, i
+        names.append(vietnamese.get(name.strip()) or name)
+    return names
+
+
+def add_names(font, names):
+    """The font file with the names behind it (read by the font hook), replacing any there already."""
+    tail = NAME_COUNT * 4 + 8
+    if len(font) > tail and struct.unpack_from('<I', font, len(font) - 4)[0] == NAME_COUNT:
+        font = font[:struct.unpack_from('<I', font, len(font) - 8)[0]]
+    start = len(font)
+    body, offsets = bytearray(), []
+    for name in names:
+        raw = name.encode('utf-8')
+        assert len(raw) < NAME_BYTES, name
+        offsets.append(start + len(body))
+        body += raw + b'\0'
+    body += bytes(NAME_BYTES)                        # the last name is read NAME_BYTES long too
+    body += bytes(-(start + len(body)) % 8)
+    return font + bytes(body) + struct.pack('<%dI' % NAME_COUNT, *offsets) + struct.pack('<II', start, NAME_COUNT)
 
 
 def build_cave(game):
@@ -438,6 +560,10 @@ def patch(raw, font_path):
         assert struct.unpack_from('<I', text, addr)[0] == original, ('unexpected instruction', hex(addr))
         branch, _ = assemble([('b' if target in ENTRY_HOOKS else 'bl', labels[target])], addr, {})
         text[addr:addr + 4] = branch
+    for label, base, out, addr in language_reads(game):
+        original = 0x79800000 | (LANG_FIELD // 2) << 10 | int(base[1:]) << 5 | int(out[1:])
+        assert struct.unpack_from('<I', text, addr)[0] == original, ('unexpected instruction', hex(addr))
+        text[addr:addr + 4] = assemble([('b', labels[label])], addr, {})[0]
     struct.pack_into('<95f', ro, game.widths - game.ro_base, *widths(font_path))
     print(game.name)
     return write_nso(raw, segs)
@@ -447,6 +573,13 @@ if __name__ == '__main__':
     if len(sys.argv) != 4:
         sys.exit(__doc__)
     src, dst, font = sys.argv[1:]
-    out = patch(open(src, 'rb').read(), font)
+    raw = open(src, 'rb').read()
+    out = patch(raw, font)
+    names = speaker_names(read_nso(raw), GAMES[raw[0x40:0x54].hex()])
+    with open(font, 'rb') as f:
+        data = add_names(f.read(), names)
     open(dst, 'wb').write(out)
+    with open(font, 'wb') as f:
+        f.write(data)
     print('%s: %d bytes' % (dst, len(out)))
+    print('%s: speaker names added, %d bytes' % (font, len(data)))
