@@ -116,10 +116,18 @@ Dịch, hiệu đính và kiểm tra nhất quán kịch bản, lời thoại, l
    * **Đã đổi cách xưng hô thì không quay lại cách cũ** trong cùng một tuyến (ví dụ Iroha đã gọi "em" thì không gọi lại "cô"), trừ cảnh hồi tưởng.
    * **Thứ bậc khối lớp:** Năm 3 = Iroha, Karakurenai, Utsutsu, Momotose; Năm 2 = Mizuchi, Himeutsugi; Năm 1 = Mikoto, Ime.
    * **Hậu tố và chức danh:**
-     * `〜くん`, `〜ちゃん`: chỉ gọi tên, không để lại -kun, -chan. Giữ biệt danh *Ka-kun*, *Jah-chan*, *Irohan* và tên *Karakuri-kun*.
+     * `〜くん`, `〜ちゃん`: chỉ gọi tên, không để lại -kun, -chan, cũng không thêm *cậu*, *em*, *bé*, *bạn* trước tên (`いめ君` = **Ime**, không phải *cậu Ime*). Giữ biệt danh *Ka-kun*, *Jah-chan*, *Irohan*, *Yoshino-tan*, tên *Karakuri-kun* và đuôi câu *gozaru-tan* của Yoshino.
+       * Ngoại lệ 1: khi nhân vật đang nói về chính cách gọi đó thì giữ hậu tố (Tập 3: Himeutsugi xin được gọi là **"Hime-kun"**, Mikoto lần đầu gọi **"Ime-kun"**).
+       * Ngoại lệ 2: Mikoto lúc nhỏ gọi `くれなゐくん` là **anh Kurenai**.
      * `〜殿`: **ngài + tên** (`いろは殿` = **ngài Iroha**), không để lại -dono. Ngoại lệ: `百歳殿` = **tiểu thư Momotose**.
-     * `〜さん`: **anh/chị + tên**; với thầy cô là **thầy/cô**.
+     * `〜さん`: **anh/chị + tên**; với thầy cô là **thầy/cô**. Không áp dụng máy móc:
+       * Bạn cùng khóa và người nhỏ hơn: chỉ gọi tên (`ヨシノさん` = **Yoshino**, Momotose gọi `みことさん` = **Mikoto**).
+       * Đàn ông lớn tuổi: **ông/bác/chú + tên** (**ông Sanuki**; thanh tra Ono ở Tập 3 = **chú Ono**).
+       * Hai Chủ tịch: **ngài + tên** (`金時花さん` = **ngài Kintokihana**), không dùng *anh*.
+       * Karakurenai mỉa Iroha bằng `いろはサン`: **quý ngài Iroha**.
      * `〜様`: **ngài + tên**. Ngoại lệ: `百歳様` = **tiểu thư Momotose** (riêng Thiên Hoàng ở Cõi Vĩnh Hằng, Tập 4 = **ngài Momotose**).
+       * `**AA様`: Tane và Kasu gọi `tiểu thư **AA`, Hầu gái trưởng gọi `cô **AA`. `オババ様` = **ngài Obaba**.
+     * `坊ちゃん`: Arabuki, Tamamushi, Suzumushi gọi Karakurenai là **cậu chủ** (`くれなゐ坊ちゃん` = **cậu chủ Kurenai**), không dùng *thiếu gia*. Khi mỉa hoặc nói chung về con nhà giàu thì dùng **cậu ấm**, **công tử**.
      * `先輩`: **tiền bối + tên**, dùng cho mọi nhân vật, không đổi thành anh/chị.
      * Ông của Mizuchi (Kuzuryuu, `お祖父様`) và ông của Mikoto (Sanuki): **ông ngoại**.
    * **Suy nghĩ, lời dẫn của Mikoto:** xưng **mình**; dùng **em** khi câu nghĩ nói thẳng với một người. *(Ngoại lệ Bonus SS: xem ghi chú trong tab `Xưng hô` từng tập.)*
@@ -152,7 +160,8 @@ Dịch, hiệu đính và kiểm tra nhất quán kịch bản, lời thoại, l
      * *Nhắc tới Momotose ở ngôi thứ ba:* **ngài ấy**; riêng Iroha dùng **cô ấy**, Mikoto dùng **chị ấy** (với Thiên Hoàng ở Tập 4: Iroha dùng **ngài ấy**, Mikoto dùng **anh ấy**).
      * *Ime → Iroha / Karakurenai:* **em – ngài + tên**.
      * *Matsurika:* Tự xưng **Marika** (câu tiếng Nhật không có `マリカ` thì xưng *tôi*); gọi Mikoto là **cô**; gọi Momotose là **Momo-chama**; gọi Himeutsugi là **anh**, tên gọi là **Utsugi** (Tập 2, 3) và **Himeutsugi** (Tập 4).
-     * *Aoi → Mizuchi:* **em – anh Mizuchi** (trang trọng, cổ điển).
+     * *Aoi → Mizuchi:* **em – anh Mizuchi** (`蛟兄様`; trang trọng, cổ điển).
+     * *Kagami → bạn bè trong trường:* **tôi – cậu**, gọi bằng biệt danh, không thêm *anh/chị*: **Hime** (`ひめさん`), **Irohan**, **Ka-kun**, **Micchi**, **Momo**.
      * *Minamo → Kaei đội trưởng:* **em – ngài + tên**; Đội Nguyệt Quang gọi **ngài Hime** (để bảo toàn chơi chữ *Hime = công chúa*).
 
 6. **Rà soát lỗi & quy tắc dấu câu trước khi giao bản dịch (tránh vết xe đổ bản tiếng Anh)**
