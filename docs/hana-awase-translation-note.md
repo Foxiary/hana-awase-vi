@@ -129,7 +129,12 @@ Cốt truyện *Hana Awase* trải dài qua 4 phần với nhiều lớp vòng l
 * **Năm 3:** Iroha (Địa Tiên), Karakurenai (Hoa Anh Đào), Utsutsu (Phượng Hoàng), Momotose (Địa Tiên)
 * **Năm 2:** Mizuchi (Đội Hạc), Himeutsugi (Đội Nguyệt Quang)
 * **Năm 1:** Mikoto (nữ chính), Ime (Đội Hoa Anh Đào)
-* **Hậu tố:** `〜くん`/`〜ちゃん` bỏ (giữ *Ka-kun*, *Jah-chan*, *Irohan*, *Karakuri-kun*); `〜殿` = **ngài + tên** (ngoại lệ `百歳殿` = **tiểu thư Momotose**); `〜さん` = **anh/chị + tên**; `〜様` = **ngài + tên** (ngoại lệ `百歳様` = **tiểu thư Momotose**, riêng Thiên Hoàng ở Cõi Vĩnh Hằng Tập 4 = **ngài Momotose**); `先輩` = **tiền bối + tên**.
+* **Hậu tố:** `〜くん`/`〜ちゃん` bỏ, không thêm *cậu/em/bé/bạn* trước tên (giữ *Ka-kun*, *Jah-chan*, *Irohan*, *Yoshino-tan*, *Karakuri-kun*, đuôi câu *gozaru-tan*); `〜殿` = **ngài + tên** (ngoại lệ `百歳殿` = **tiểu thư Momotose**); `〜さん` = **anh/chị + tên**; `〜様` = **ngài + tên** (ngoại lệ `百歳様` = **tiểu thư Momotose**, riêng Thiên Hoàng ở Cõi Vĩnh Hằng Tập 4 = **ngài Momotose**); `先輩` = **tiền bối + tên**.
+* **Ngoại lệ của hậu tố:**
+  * `〜さん`: bạn cùng khóa và người nhỏ hơn chỉ gọi tên (**Yoshino**, **Mikoto**); đàn ông lớn tuổi là **ông/bác/chú + tên** (**ông Sanuki**, Tập 3 **chú Ono**); hai Chủ tịch là **ngài + tên**; Karakurenai mỉa `いろはサン` = **quý ngài Iroha**.
+  * `〜くん`: giữ hậu tố khi nhân vật nói về chính cách gọi đó (Tập 3: **"Hime-kun"**, lần đầu **"Ime-kun"**); Mikoto lúc nhỏ gọi `くれなゐくん` là **anh Kurenai**.
+  * `〜様`: `**AA様` là **tiểu thư** (Tane, Kasu) hoặc **cô** (Hầu gái trưởng); `オババ様` = **ngài Obaba**.
+  * `坊ちゃん`: thuộc hạ gọi Karakurenai là **cậu chủ**, không dùng *thiếu gia*; khi mỉa thì **cậu ấm**, **công tử**.
 
 ### 5.2. Giữa Mikoto và 5 Ngũ Quang
 
@@ -161,4 +166,5 @@ Cốt truyện *Hana Awase* trải dài qua 4 phần với nhiều lớp vòng l
 * **Ime → Iroha / Karakurenai:** **em – ngài + tên**.
 * **Matsurika:** Tự xưng **Marika** (không có `マリカ` thì xưng *tôi*); gọi Mikoto là **cô**; gọi Momotose là **Momo-chama**; gọi Himeutsugi là **anh**, tên gọi **Utsugi** (Tập 2, 3) và **Himeutsugi** (Tập 4).
 * **Aoi → Mizuchi:** **em – anh Mizuchi**.
+* **Kagami → bạn bè trong trường:** **tôi – cậu**, gọi biệt danh, không thêm *anh/chị*: **Hime**, **Irohan**, **Ka-kun**, **Micchi**, **Momo**.
 * **Minamo → Kaei đội trưởng:** **em – ngài + tên** (Đội Nguyệt Quang gọi **ngài Hime**).
