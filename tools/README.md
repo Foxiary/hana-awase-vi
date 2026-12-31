@@ -43,6 +43,12 @@ python vi_exe.py dump\exefs\main mod\exefs\main mod\romfs\vn_font.ttf
 
 `sheet.xlsx` là cả bảng dịch tải về (trong Google Sheets: Tệp > Tải xuống > Microsoft Excel). Bảng chia tab theo route; script đọc mọi tab đang hiện có các cột `ID`, `English`, `Tiếng Việt`, bỏ qua tab ẩn, và ghép theo `ID` nên thứ tự tab không quan trọng. Mỗi dòng phải có đúng một lần; riêng tab `Bonus SS` chỉ giữ special story của tập đó (Vol. 3 giữ hai: Karakurenai và Utsutsu), dòng của các truyện còn lại hiện tiếng Anh. Hàng có `ID` không phải số bị `vi_text.py` bỏ qua: đó là tab `Poems` (chữ nằm trong ảnh), phần này do `vi_buttons.py` dùng. Cũng nhận một hoặc nhiều file CSV. Ô tiếng Việt để trống thì game hiện câu tiếng Anh.
 
+Sheet Vol. 1 có thêm cột `Tiếng Việt (dịch lại)`. Thêm `--prefer` để lấy cột này ở dòng nào có chữ, các dòng còn lại vẫn lấy cột `Tiếng Việt`:
+
+```powershell
+python vi_text.py --prefer "Tiếng Việt (dịch lại)" dump\romfs\script_text.mrg sheet.xlsx mod\romfs\script_text.mrg
+```
+
 ### Chữ nghiêng
 
 Trong bảng dịch, bọc chữ cần nghiêng bằng `{,` và `}` như cột tiếng Anh: `Anh sẽ yêu em thật {,dịu dàng}.`, `{,Haizz}... Mệt quá.` Dấu cách quanh mã gõ sao cũng được, `vi_text.py` tự sắp lại lúc build.

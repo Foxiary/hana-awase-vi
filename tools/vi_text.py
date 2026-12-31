@@ -1,7 +1,8 @@
 """Write the Vietnamese column of the sheet export into the Traditional Chinese slot of
 romfs/script_text.mrg.
 
-Usage:  python vi_text.py <original script_text.mrg> <sheet export> [...] <output script_text.mrg>
+Usage:  python vi_text.py [--prefer <column>] <original script_text.mrg> <sheet export> [...]
+                          <output script_text.mrg>
 
 A sheet export is the whole workbook as .xlsx (every visible tab with the columns below is read,
 hidden tabs are skipped) or one or more .csv files. Rows are matched to lines by ID, so the order
@@ -10,6 +11,9 @@ not a number are not game lines (the "Poems" tab, whose text is pictures) and ar
 
 The one exception is the special stories: a volume's sheet keeps only its own (Vol. 3 keeps two),
 and the lines of the others stay English. A story is either there in full or left out in full.
+
+--prefer names a second Vietnamese column, such as "Tiếng Việt (dịch lại)": where a tab has it and
+the cell is filled, that text is used instead of the "Tiếng Việt" one.
 
 {,text} is the game's code for italics, in the Vietnamese as in the English; vi_italic.py writes it
 the way the game can lay out.
@@ -57,9 +61,10 @@ def tables(path):
         wb.close()
 
 
-def read_rows(paths):
+def read_rows(paths, prefer=None):
     """-> {ID: (English, Tiếng Việt, table name)} from all the exports."""
     out = {}
+    preferred = 0
     for path in paths:
         for name, rows in tables(path):
             head = rows[0] if rows else []
@@ -67,6 +72,7 @@ def read_rows(paths):
                 print('skipped %s: no %s columns' % (name, ', '.join(COLUMNS)))
                 continue
             col_id, col_en, col_vi = (head.index(c) for c in COLUMNS)
+            col_first = head.index(prefer) if prefer in head else col_vi
             other = 0
             for r in rows[1:]:
                 if not any(r):
@@ -77,9 +83,13 @@ def read_rows(paths):
                     continue
                 i = int(r[col_id])
                 assert i not in out, ('line twice', i, out[i][2], name)
-                out[i] = r[col_en], r[col_vi], name
+                out[i] = r[col_en], r[col_first] or r[col_vi], name
+                preferred += col_first != col_vi and bool(r[col_first])
             if other:
                 print('%s: left out %d rows without a line number' % (name, other))
+    if prefer is not None:
+        assert preferred, ('no text in column', prefer)
+        print('%d lines from column %s' % (preferred, prefer))
     return out
 
 
@@ -91,8 +101,8 @@ def left_out_stories(rows):
     return set().union(*out)
 
 
-def vi_lines(paths, en_lines):
-    rows = read_rows(paths)
+def vi_lines(paths, en_lines, prefer=None):
+    rows = read_rows(paths, prefer)
     left_out = left_out_stories(rows)
     missing = [i for i in range(len(en_lines)) if i not in rows and i not in left_out]
     assert not missing, ('lines missing from the export', len(missing), missing[:10])
@@ -136,11 +146,11 @@ def with_italics(lines, en_lines):
     return out
 
 
-def build(src, sheets, dst):
+def build(src, sheets, dst, prefer=None):
     with open(src, 'rb') as f:
         original = f.read()
     before = parse(original)
-    lines = with_italics(vi_lines(sheets, before['en']), before['en'])
+    lines = with_italics(vi_lines(sheets, before['en'], prefer), before['en'])
     data = replace_language(original, SLOT, lines)
     with open(dst, 'wb') as f:
         f.write(data)
@@ -152,6 +162,10 @@ def build(src, sheets, dst):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) < 4:
+    args = sys.argv[1:]
+    column = None
+    if args[:1] == ['--prefer']:
+        column, args = args[1] if len(args) > 1 else '', args[2:]
+    if len(args) < 3:
         sys.exit(__doc__)
-    build(sys.argv[1], sys.argv[2:-1], sys.argv[-1])
+    build(args[0], args[1:-1], args[-1], column)
