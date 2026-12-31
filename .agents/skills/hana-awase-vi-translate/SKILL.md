@@ -180,7 +180,7 @@ Dịch, hiệu đính và kiểm tra nhất quán kịch bản, lời thoại, l
      * Nhiều câu có hai dòng liền nhau: một dòng gọi "Mikoto", một dòng dùng `**AA` hoặc đại từ (cho người chơi đổi tên). Dịch hai dòng giống nhau, chỉ khác chỗ gọi tên.
      * `${...}`: số do game điền vào. Giữ nguyên.
      * `{,...}`: mã in nghiêng. Chép từ bản Anh sang bản Việt đúng những chỗ cần in nghiêng, viết sát dấu câu (không để khoảng trắng thừa sau `}`). Phần nghiêng đứng sau chữ thường dài tối đa 40 ký tự (dài hơn thì bản mod để chữ thường, tránh treo game); cả câu nghiêng thì không giới hạn.
-     * `*`: ký tự thường, game hiện nguyên văn trên màn hình. Không chép `*` bao quanh mã `{,...}` của bản Anh; chỉ gõ khi thật sự muốn hiện kiểu `*hự*!`, còn lại viết thẳng *(ngoại lệ: `**AA` là biến tên nhân vật chính, phải giữ nguyên)*.
+     * `*`: ký tự thường, game hiện nguyên văn trên màn hình. Chép từ bản Anh sang bản Việt đúng những chỗ cần chép `*` bao quanh mã `{,...}`, còn lại viết thẳng *(ngoại lệ: `**AA` là biến tên nhân vật chính, phải giữ nguyên)*.
      * `^`: ngắt dòng. Trong thơ, đặt `^` giữa câu 6 và câu 8 (tab `Poems` thì xuống dòng trong ô); trong lời thoại thường có thể bỏ vì bản mod tự ngắt dòng.
      * `＜chữ｜cách đọc＞`: chú âm của tiếng Nhật. Bình thường chỉ dịch nghĩa, bỏ phần cách đọc; khi cần giữ cả hai thì viết `<chữ|cách đọc>`, bản mod sẽ hiện "chữ (cách đọc)".
    * Kiểm tra tính nhất quán với **quy tắc của thế giới và nguyên tắc nhân vật** — đặc biệt ở các cảnh ẩn dụ/ngụ ý tình dục (ví dụ: không dịch lệch thành OOC trái với quy tắc giữ sự "thuần khiết" cho Minamo của Karakurenai).
